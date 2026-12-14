@@ -2,13 +2,16 @@
  * Service Worker: speichert das Spiel im Browser, damit Hit Story ohne Internet startet
  * (die Ausschnitte selbst brauchen Internet). Handys verbinden sich über shared/net.js. Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'hitstory-v4';
+const CACHE = 'hitstory-v7';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
+  'img/joker.png',
   '../shared/ui.css',
+  '../assets/games/hit-story/card.jpg',
   'css/style.css',
   'js/timeline.js',
   'js/engine.js',

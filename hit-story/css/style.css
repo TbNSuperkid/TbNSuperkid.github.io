@@ -10,34 +10,52 @@
   --gold: #e8c87a;
   --teal: var(--accent);
   --hue: 260;
+  /* Papierkorn auf den Plattenhüllen */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/hit-story/card.jpg');
+}
+
+/* Jahrzehnt-Farben: Hülle (hell → dunkel) und Schrift darauf */
 .d-1950 {
-  --hue: 28;
+  --hue: 24;
 }
 .d-1960 {
-  --hue: 48;
+  --hue: 44;
 }
 .d-1970 {
-  --hue: 95;
+  --hue: 80;
 }
 .d-1980 {
-  --hue: 175;
+  --hue: 170;
 }
 .d-1990 {
-  --hue: 205;
+  --hue: 206;
 }
 .d-2000 {
-  --hue: 250;
+  --hue: 252;
 }
 .d-2010 {
-  --hue: 290;
+  --hue: 292;
 }
 .d-2020 {
-  --hue: 330;
+  --hue: 338;
+}
+:is(.d-1950, .d-1960, .d-1970, .d-1980, .d-1990, .d-2000, .d-2010, .d-2020) {
+  --sleeve-hi: hsl(var(--hue) 82% 76%);
+  --sleeve-lo: hsl(var(--hue) 58% 60%);
+  --sleeve-ink: hsl(var(--hue) 50% 13%);
+}
+/* 70er: Avocado statt Limette */
+.d-1970 {
+  --sleeve-hi: hsl(var(--hue) 55% 70%);
+  --sleeve-lo: hsl(var(--hue) 40% 50%);
 }
 .game .stage-main {
-  max-width: 1120px;
+  max-width: 70rem;
 }
 
 /* ---------- Schallplatte ---------- */
@@ -50,10 +68,6 @@
 .vinyl.spin {
   animation: spin 6s linear infinite;
 }
-.home-vinyl {
-  width: min(44vw, 180px);
-  margin: 0 auto 14px;
-}
 .tagline b {
   color: var(--gold);
 }
@@ -63,6 +77,7 @@
   justify-content: center;
   gap: 10px;
   margin-top: 18px;
+  padding-top: 1.2rem;
 }
 .home-cards .card:first-child {
   transform: rotate(-5deg);
@@ -134,65 +149,230 @@
 
 /* ---------- Zeitstrahl ---------- */
 
+/*
+ * Karten sind Single-Cover: ::after ist das Motiv des Jahrzehnts (siehe „Cover-Motive“),
+ * darauf die Jahreszahl im schwarzen Block, unten Titel und Interpret auf einem Papierstreifen
+ * (.card-info / .big-info). ::before ist die Platte, die oben ein Stück (--peek) herausschaut.
+ * Die Formen der Motive sind in --u gemessen und wachsen mit der Karte (Zeitstrahl 1rem,
+ * Auflösung, Siegerehrung und Handy eigene Werte).
+ */
 .line {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: stretch;
-  gap: 8px;
+  gap: 2.1rem 0.5rem;
+  padding-top: 1.5rem;
 }
-.card {
-  width: 118px;
-  min-height: 112px;
-  padding: 10px 8px;
-  border-radius: 14px;
+.card,
+.big-card {
+  --u: 1rem;
+  --peek: 1.55rem;
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 3px;
-  color: var(--ink);
-  background: hsl(var(--hue) 85% 78%);
+  align-items: flex-start;
+  text-align: left;
+  border-radius: 0.4rem;
+  color: #1b1418;
+}
+.card {
+  width: 7.4rem;
+  min-height: 8.4rem;
+  padding: 0.5rem 0.5rem 0;
+}
+.card::after,
+.big-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--grain), linear-gradient(155deg, var(--sleeve-hi), var(--sleeve-lo));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0.6rem 1.2rem -0.6rem rgba(0, 0, 0, 0.75);
+}
+.card::before,
+.big-card::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  left: 14%;
+  top: calc(var(--peek) * -1);
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 285deg, transparent 0 5%, rgba(255, 236, 220, 0.42) 12%, transparent 20% 48%, rgba(255, 236, 220, 0.18) 56%, transparent 64%),
+    radial-gradient(circle, var(--sleeve-lo) 0 16%, #0c0b10 17% 20%, transparent 21%),
+    radial-gradient(circle closest-side, transparent 93%, rgba(255, 255, 255, 0.22) 96%, transparent 99%),
+    repeating-radial-gradient(circle, #1a1820 0 1px, #2c2835 1.5px 2.5px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 -0.2rem 0.6rem rgba(0, 0, 0, 0.35);
+}
+.card-year,
+.big-year {
+  padding: 0.14em 0.24em 0.08em;
+  border-radius: 0.12em;
+  background: #16111b;
+  color: #fbf3ec;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 .card-year {
-  font-weight: 600;
-  font-size: 1.6rem;
-  line-height: 1;
+  font-size: 1.45rem;
 }
-.card-title {
-  font-weight: 600;
-  font-size: 0.82rem;
-  line-height: 1.15;
+/* Papierstreifen mit Titel und Interpret */
+.card-info,
+.big-info {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  background: var(--grain), #f7efe3;
+}
+.card-info {
+  gap: 0.1rem;
+  min-height: 3.5rem;
+  margin: auto -0.5rem 0;
+  padding: 0.38rem 0.5rem 0.42rem;
+  border-radius: 0 0 0.4rem 0.4rem;
+}
+.card-title,
+.card-artist {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   overflow-wrap: break-word;
   hyphens: auto;
-  max-width: 100%;
-}
-.card-artist {
-  font-weight: 600;
-  font-size: 0.74rem;
-  opacity: 0.75;
   line-height: 1.15;
 }
+.card-title {
+  -webkit-line-clamp: 2;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.card-artist {
+  -webkit-line-clamp: 1;
+  font-weight: 500;
+  font-size: 0.66rem;
+  color: #6c5f64;
+}
 .card.is-new {
-  outline: 3px solid var(--ok);
-  outline-offset: 3px;
+  outline: 2px solid var(--ok);
+  outline-offset: 4px;
   animation: drop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
+.card.is-new::before,
+.big-card::before {
+  animation: peek 0.7s cubic-bezier(0.2, 1, 0.3, 1) 0.45s both;
+}
+
+/* ---------- Cover-Motive je Jahrzehnt ---------- */
+
+/* 50er: Starburst */
+:is(.card, .big-card).d-1950::after {
+  background:
+    var(--grain),
+    radial-gradient(circle at 76% calc(var(--u) * 2.9), #ffe08a 0 calc(var(--u) * 0.6), transparent calc(var(--u) * 0.65)),
+    repeating-conic-gradient(from 0deg at 76% calc(var(--u) * 2.9), #ff9a5c 0 7.5deg, #e85d2a 7.5deg 15deg);
+}
+/* 60er: Op-Art-Ringe */
+:is(.card, .big-card).d-1960::after {
+  background:
+    var(--grain),
+    repeating-radial-gradient(circle at 78% calc(var(--u) * 3), #ffd23f 0 calc(var(--u) * 0.34), #ff9f1c 0 calc(var(--u) * 0.68), #f25c78 0 calc(var(--u) * 1.02));
+}
+/* 70er: Sonnenuntergang mit Streifen */
+:is(.card, .big-card).d-1970::after {
+  background:
+    var(--grain),
+    linear-gradient(to bottom, transparent 0 calc(var(--u) * 2.9), #e9b949 0 calc(var(--u) * 3.45), #e8873a 0 calc(var(--u) * 4), #c8552f 0 calc(var(--u) * 4.55), #7d3b2a 0),
+    radial-gradient(circle at 72% calc(var(--u) * 2.9), #ffe39a 0 calc(var(--u) * 1.3), transparent calc(var(--u) * 1.35)),
+    linear-gradient(to bottom, #6f8c30, #a4b84e calc(var(--u) * 2.9));
+}
+/* 80er: Neon-Sonne über Raster */
+:is(.card, .big-card).d-1980::after {
+  background:
+    var(--grain),
+    repeating-linear-gradient(to bottom, transparent 0 calc(var(--u) * 0.2), #0d8579 0 calc(var(--u) * 0.3)) 0 calc(var(--u) * 1.9) / 100% calc(var(--u) * 0.95) no-repeat,
+    radial-gradient(circle at 72% calc(var(--u) * 2.3), #ffd36b 0, #ff6fae calc(var(--u) * 1.3), transparent calc(var(--u) * 1.33)),
+    repeating-linear-gradient(90deg, rgba(61, 255, 236, 0.6) 0 1px, transparent 1px calc(var(--u) * 0.7)) 0 calc(var(--u) * 2.85) / 100% 100% no-repeat,
+    repeating-linear-gradient(to bottom, rgba(61, 255, 236, 0.6) 0 1px, transparent 1px calc(var(--u) * 0.5)) 0 calc(var(--u) * 2.85) / 100% 100% no-repeat,
+    linear-gradient(to bottom, #1fc9b6 0, #0d8579 calc(var(--u) * 2.85), #0a2f38 0);
+}
+/* 90er: Memphis */
+:is(.card, .big-card).d-1990::after {
+  background:
+    var(--grain),
+    radial-gradient(circle at 80% calc(var(--u) * 2.1), #ffd23f 0 calc(var(--u) * 0.85), transparent calc(var(--u) * 0.9)),
+    linear-gradient(140deg, transparent 0 calc(var(--u) * 6.1), #ff5d8f 0 calc(var(--u) * 6.9), transparent 0),
+    linear-gradient(140deg, transparent 0 calc(var(--u) * 7.6), #1c2b6b 0),
+    radial-gradient(circle, rgba(10, 20, 60, 0.28) 22%, transparent 26%) 0 0 / calc(var(--u) * 0.42) calc(var(--u) * 0.42),
+    #4aa3ff;
+}
+/* 00er: Y2K-Blasen */
+:is(.card, .big-card).d-2000::after {
+  background:
+    var(--grain),
+    radial-gradient(circle at 70% calc(var(--u) * 2.6), rgba(255, 255, 255, 0.95) 0 calc(var(--u) * 0.16), rgba(255, 255, 255, 0.12) calc(var(--u) * 0.2) calc(var(--u) * 0.95), rgba(255, 255, 255, 0.7) calc(var(--u) * 1) calc(var(--u) * 1.07), transparent calc(var(--u) * 1.12)),
+    radial-gradient(circle at 92% calc(var(--u) * 4), rgba(255, 255, 255, 0.9) 0 calc(var(--u) * 0.1), rgba(255, 255, 255, 0.1) calc(var(--u) * 0.14) calc(var(--u) * 0.55), rgba(255, 255, 255, 0.6) calc(var(--u) * 0.58) calc(var(--u) * 0.63), transparent calc(var(--u) * 0.67)),
+    radial-gradient(circle at 36% calc(var(--u) * 3.8), rgba(255, 255, 255, 0.9) 0 calc(var(--u) * 0.08), rgba(255, 255, 255, 0.1) calc(var(--u) * 0.11) calc(var(--u) * 0.4), rgba(255, 255, 255, 0.55) calc(var(--u) * 0.43) calc(var(--u) * 0.47), transparent calc(var(--u) * 0.5)),
+    linear-gradient(160deg, #b9a3ff, #6a4cf0 70%);
+}
+/* 10er: flache Geometrie */
+:is(.card, .big-card).d-2010::after {
+  background:
+    var(--grain),
+    radial-gradient(circle at 72% calc(var(--u) * 2.7), transparent 0 calc(var(--u) * 1), rgba(255, 255, 255, 0.95) 0 calc(var(--u) * 1.08), transparent calc(var(--u) * 1.12)),
+    linear-gradient(135deg, #7b2fd0 0 42%, transparent 0),
+    linear-gradient(45deg, transparent 0 62%, #ff8ae2 0),
+    #d856e8;
+}
+/* 20er: Aurora-Verlauf */
+:is(.card, .big-card).d-2020::after {
+  background:
+    var(--grain),
+    radial-gradient(circle at 18% 18%, #ffb36b, transparent 55%),
+    radial-gradient(circle at 88% 30%, #a970ff, transparent 52%),
+    radial-gradient(circle at 60% 85%, #ff3f73, transparent 60%),
+    #ff7aa0;
+}
+
+/* Wo der Song hingehört hätte: leeres Cover, gestrichelt (steht nach den Motiven, damit es sie überschreibt) */
 .card.is-ghost {
-  background: transparent;
   color: var(--text);
-  border: 2px dashed hsl(var(--hue) 80% 70%);
-  box-shadow: none;
-  opacity: 0.85;
   animation: fadeIn 0.6s ease 0.3s both;
+}
+.card.is-ghost::after {
+  background: hsl(var(--hue) 60% 60% / 0.1);
+  border: 2px dashed var(--sleeve-hi);
+  box-shadow: none;
+}
+.card.is-ghost::before {
+  display: none;
+}
+.card.is-ghost .card-year {
+  padding-left: 0;
+  background: none;
+  color: var(--sleeve-hi);
+}
+.card.is-ghost .card-info {
+  background: none;
+}
+.card.is-ghost .card-artist {
+  color: var(--muted);
 }
 .slot {
   border: 2px dashed rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.03);
-  border-radius: 14px;
-  width: 54px;
-  min-height: 112px;
+  border-radius: 0.4rem;
+  width: 3.3rem;
+  min-height: 8.4rem;
   padding: 6px 4px;
   display: flex;
   flex-direction: column;
@@ -218,7 +398,7 @@
   background: rgba(255, 209, 102, 0.08);
 }
 .slot.on {
-  width: 96px;
+  width: 5.8rem;
   border: 2px solid var(--gold);
   background: rgba(255, 209, 102, 0.16);
 }
@@ -229,9 +409,9 @@
   animation: bob 1.2s ease-in-out infinite;
 }
 .miss {
-  width: 54px;
-  min-height: 112px;
-  border-radius: 14px;
+  width: 3.3rem;
+  min-height: 8.4rem;
+  border-radius: 0.4rem;
   border: 2px solid var(--bad);
   background: rgba(248, 113, 113, 0.12);
   color: var(--bad);
@@ -280,32 +460,40 @@
 
 /* ---------- Auflösung ---------- */
 
-.big-card {
-  width: min(100%, 340px);
-  padding: 20px 18px;
-  border-radius: 22px;
+.song-stage:has(> .big-card) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 4px;
-  color: var(--ink);
-  background: hsl(var(--hue) 85% 80%);
+  gap: 0.5rem;
+}
+.big-card {
+  --u: 1.65rem;
+  --peek: 2.8rem;
+  width: min(100%, 22rem);
+  min-height: 14rem;
+  margin-top: var(--peek);
+  padding: 0.9rem 1rem 0;
+  border-radius: 0.6rem;
   animation: flipIn 0.6s cubic-bezier(0.2, 1.2, 0.4, 1);
 }
 .big-year {
-  font-weight: 600;
-  font-size: 3.4rem;
-  line-height: 1;
+  font-size: 2.9rem;
+}
+.big-info {
+  gap: 0.2rem;
+  margin: auto -1rem 0;
+  padding: 0.75rem 1rem 0.85rem;
+  border-radius: 0 0 0.6rem 0.6rem;
 }
 .big-title {
-  font-weight: 600;
-  font-size: 1.2rem;
-  line-height: 1.2;
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.15;
 }
 .big-artist {
-  font-weight: 600;
-  opacity: 0.8;
+  font-weight: 500;
+  font-size: 1rem;
+  color: #6c5f64;
 }
 .result {
   margin: 6px 0 0;
@@ -359,21 +547,29 @@
 }
 .line-small {
   justify-content: flex-start;
-  gap: 6px;
+  gap: 1.6rem 0.4rem;
+  padding-top: 1.15rem;
 }
 .line-small .card {
-  width: 92px;
-  min-height: 84px;
-  padding: 6px;
+  --u: 0.76rem;
+  --peek: 1.15rem;
+  width: 5.6rem;
+  min-height: 6.6rem;
+  padding: 0.38rem 0.38rem 0;
 }
 .line-small .card-year {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
+}
+.line-small .card-info {
+  min-height: 2.85rem;
+  margin: auto -0.38rem 0;
+  padding: 0.3rem 0.38rem 0.32rem;
 }
 .line-small .card-title {
-  font-size: 0.72rem;
+  font-size: 0.64rem;
 }
 .line-small .card-artist {
-  font-size: 0.66rem;
+  font-size: 0.56rem;
 }
 .playlist {
   list-style: none;
@@ -397,13 +593,17 @@
 .playlist a:hover {
   text-decoration: underline;
 }
-.pl-year {
-  font-weight: 600;
+.pl-year,
+.other .chip {
+  font-weight: 650;
+  font-style: normal;
   font-size: 0.8rem;
-  padding: 0.15em 0.5em;
-  border-radius: 8px;
-  color: var(--ink);
-  background: hsl(var(--hue) 80% 72%);
+  font-variant-numeric: tabular-nums;
+  padding: 0.2em 0.5em;
+  border-radius: 0.3rem;
+  color: var(--sleeve-ink);
+  background: linear-gradient(155deg, var(--sleeve-hi), var(--sleeve-lo));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .pl-who {
   color: var(--muted);
@@ -473,27 +673,76 @@
   justify-content: center;
 }
 @media (max-width: 640px) {
+  /* Handy: Zeile wie in einer Trackliste – Mini-Cover mit Jahr, Platte schaut rechts heraus */
   .line-active {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
     gap: 6px;
+    padding-top: 0;
   }
   .line-active .card {
+    --u: 0.43rem;
     width: auto;
-    min-height: 0;
-    flex-direction: row;
-    justify-content: flex-start;
-    text-align: left;
-    gap: 12px;
-    padding: 8px 12px;
+    min-height: 3.9rem;
+    justify-content: center;
+    padding: 0.5rem 0.8rem 0.5rem 5rem;
+    border-radius: 0.7rem;
+    color: var(--text);
+    background: rgba(22, 20, 31, 0.82);
+    border: 1px solid var(--line);
+  }
+  .line-active .card::after {
+    inset: auto;
+    left: 0.4rem;
+    top: 50%;
+    width: 3.2rem;
+    height: 3.2rem;
+    transform: translateY(-50%);
+    border-radius: 0.3rem;
+  }
+  .line-active .card::before {
+    left: 1.4rem;
+    top: 50%;
+    width: 3.1rem;
+    transform: translateY(-50%);
   }
   .line-active .card-year {
-    font-size: 1.35rem;
-    flex: none;
+    position: absolute;
+    left: 0.55rem;
+    top: 50%;
+    width: 2.9rem;
+    transform: translateY(-50%);
+    padding: 0.2rem 0 0.14rem;
+    border-radius: 0.15rem;
+    text-align: center;
+    font-size: 1rem;
+    letter-spacing: -0.02em;
   }
-  .line-active .card-title::after {
-    content: ' ·';
+  .line-active .card-info {
+    align-self: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+  .line-active .card-title {
+    font-weight: 650;
+    font-size: 0.95rem;
+  }
+  .line-active .card-artist {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .line-active .card.is-ghost {
+    background: transparent;
+    border: 2px dashed var(--sleeve-hi);
+  }
+  .line-active .card.is-ghost::after {
+    border-width: 1px;
+  }
+  .line-active .card.is-new::before {
+    animation-name: peekSide;
   }
   .line-active .slot,
   .line-active .slot.on,
@@ -537,9 +786,6 @@
 }
 .choices-variant {
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-}
-.join-hero .vinyl {
-  width: 64px;
 }
 .join-form {
   display: flex;
@@ -625,13 +871,30 @@
 
 /* ---------- Joker & Einspruch ---------- */
 
+/* Joker-Münze (img/joker.png, aus assets/games/hit-story/joker.png) */
+.joker-ico {
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  vertical-align: -0.34em;
+  object-fit: contain;
+}
 .jokers {
-  letter-spacing: -0.15em;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
   white-space: nowrap;
+}
+/* mehrere Münzen leicht übereinander gestapelt */
+.jokers .joker-ico + .joker-ico {
+  margin-left: -0.45em;
+  filter: drop-shadow(-1px 0 1px rgba(0, 0, 0, 0.55));
 }
 .jokers.is-empty {
   color: var(--muted);
-  letter-spacing: 0;
+}
+.choice .jokers {
+  font-size: 1.25em;
 }
 .joker-row {
   display: flex;
@@ -817,6 +1080,16 @@
   from {
     transform: translateY(-26px) scale(0.85);
     opacity: 0;
+  }
+}
+@keyframes peek {
+  from {
+    transform: translateY(var(--peek));
+  }
+}
+@keyframes peekSide {
+  from {
+    transform: translate(-1.4rem, -50%);
   }
 }
 @keyframes flipIn {

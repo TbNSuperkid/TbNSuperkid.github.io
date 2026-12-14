@@ -97,8 +97,11 @@
     return `--team:${esc(t.color)}`;
   }
 
+  /** Joker-Münze (3D-Bild aus assets/games/hit-story/joker.png) */
+  const JOKER = '<img class="joker-ico" src="img/joker.png" alt="Joker" draggable="false" />';
+
   function jokersHtml(n) {
-    return n ? `<span class="jokers" aria-label="${n} ${plural(n, 'Joker', 'Joker')}">${I('coins').repeat(n)}</span>` : '<span class="jokers is-empty" aria-label="keine Joker">–</span>';
+    return n ? `<span class="jokers" role="img" aria-label="${n} Joker">${JOKER.repeat(n)}</span>` : '<span class="jokers is-empty" role="img" aria-label="keine Joker">–</span>';
   }
 
   function decadeClass(year) {
@@ -478,7 +481,7 @@
   }
 
   function logoHtml(small) {
-    return UI.logo('Hit story', 'disc', small);
+    return UI.logo('Hit story', small);
   }
 
   function muteBtn() {
@@ -487,10 +490,9 @@
 
   function cardHtml(c, extra) {
     return `
-      <div class="card ${decadeClass(c.year)} ${extra || ''}">
+      <div class="card ${decadeClass(c.year)} ${extra || ''}" title="${esc(c.title)} – ${esc(c.artist)}">
         <b class="card-year">${c.year}</b>
-        <span class="card-title">${esc(c.title)}</span>
-        <span class="card-artist">${esc(c.artist)}</span>
+        <span class="card-info"><span class="card-title">${esc(c.title)}</span><span class="card-artist">${esc(c.artist)}</span></span>
       </div>`;
   }
 
@@ -600,7 +602,6 @@
         ${muteBtn()}
       </div>
       <div class="home-hero">
-        <div class="home-vinyl">${vinylSvg('spin')}</div>
         ${logoHtml()}
         <p class="tagline">Song hören, in den eigenen Zeitstrahl legen –<br>kam der <b>vor oder nach</b> „Atemlos“?</p>
         <div class="home-cards" aria-hidden="true">
@@ -670,7 +671,7 @@
           st.variant === 'coop'
             ? `<p class="note">${I('users')} Alle bauen einen Zeitstrahl – schafft ihr das Ziel, bevor 3 Fehler passieren?</p>`
             : `<h2>Joker am Start</h2>
-               <div class="choices">${JOKER_STARTS.map((j) => choice(scope, 'jokers', j, j ? I('coins').repeat(j) : 'keine', st.jokers === j)).join('')}</div>`
+               <div class="choices">${JOKER_STARTS.map((j) => choice(scope, 'jokers', j, j ? `<span class="jokers" role="img" aria-label="${j} Joker">${JOKER.repeat(j)}</span>` : 'keine', st.jokers === j)).join('')}</div>`
         }
         ${
           st.input === 'phones' && st.variant !== 'coop'
@@ -756,7 +757,7 @@
         <h1>Mitspielen</h1>
         <span></span>
       </header>
-      <div class="join-hero">${vinylSvg('spin')}${logoHtml(true)}</div>
+      <div class="join-hero">${logoHtml(true)}</div>
       ${ui.error ? `<div class="alert">${esc(ui.error)}</div>` : ''}
       <form class="panel join-form" data-form="join">
         <label class="label" for="name-input">Dein Name</label>
@@ -913,8 +914,8 @@
     return `
       <div class="joker-row">
         <span class="joker-have">${jokersHtml(team.jokers)}</span>
-        <button class="btn btn-ghost btn-small" data-act="skip" ${team.jokers < SKIP_COST ? 'disabled' : ''}>${I('next')} Überspringen <small>${SKIP_COST} ${I('coins')}</small></button>
-        ${exact ? '' : `<button class="btn btn-ghost btn-small" data-act="buy" ${team.jokers < BUY_COST ? 'disabled' : ''}>${I('gift')} Karte gratis <small>${BUY_COST} ${I('coins')}</small></button>`}
+        <button class="btn btn-ghost btn-small" data-act="skip" ${team.jokers < SKIP_COST ? 'disabled' : ''}>${I('next')} Überspringen <small>${SKIP_COST} ${JOKER}</small></button>
+        ${exact ? '' : `<button class="btn btn-ghost btn-small" data-act="buy" ${team.jokers < BUY_COST ? 'disabled' : ''}>${I('gift')} Karte gratis <small>${BUY_COST} ${JOKER}</small></button>`}
       </div>`;
   }
 
@@ -959,7 +960,7 @@
               .map((i) => `<button class="btn btn-ghost" style="${teamStyle(v.teams[i])}" data-act="challenge-open" data-team="${i}">${I('hand')} ${esc(v.teams[i].name)} <small>${jokersHtml(v.teams[i].jokers)}</small></button>`)
               .join('')}</div>`
           : ''
-        : `<p class="note center">${I('hand')} Wer meint, es ist daneben, drückt am Handy auf <b>„Daneben!“</b> (${CHALLENGE_COST} ${I('coins')}).</p>`;
+        : `<p class="note center">${I('hand')} Wer meint, es ist daneben, drückt am Handy auf <b>„Daneben!“</b> (${CHALLENGE_COST} ${JOKER}).</p>`;
       body = `
         <h2 class="turn">${I('hand')} Einspruch? ${esc(t.name)} sagt: <b>${esc(exact ? String(v.year) : T.gapLabel(v.line, v.pick))}</b></h2>
         ${challengeTimerHtml(v)}
@@ -969,7 +970,7 @@
     }
     return `
       ${finalBanner(v)}
-      <section class="stage">${audioHtml(v)}</section>
+      <section class="song-stage">${audioHtml(v)}</section>
       ${body}
       ${othersHtml(v, v.turn)}`;
   }
@@ -983,7 +984,7 @@
     const exact = v.settings.variant === 'exact';
     const line = v.teams[l.team].cards;
     const out = [];
-    if (l.bought) out.push(`<p class="result is-right">${I('gift')} ${name} kauft die Karte für ${BUY_COST} ${I('coins')}.</p>`);
+    if (l.bought) out.push(`<p class="result is-right">${I('gift')} ${name} kauft die Karte für ${BUY_COST} ${JOKER}.</p>`);
     else if (exact) {
       const pts = l.points;
       out.push(`<p class="result ${pts ? 'is-right' : 'is-wrong'}">${pts === 3 ? 'Genau!' : pts ? 'Knapp!' : 'Daneben!'} ${name} tippt ${l.year} – ${l.diff === 0 ? 'auf das Jahr genau' : `${l.diff} ${plural(l.diff, 'Jahr', 'Jahre')} daneben`}: <b>+${pts} ${plural(pts, 'Punkt', 'Punkte')}</b></p>`);
@@ -1002,7 +1003,7 @@
       );
     }
     if (v.settings.variant === 'coop' && o.mistake) out.push(`<p class="result is-wrong">${I('heart')} Fehler ${v.mistakes + 1} von ${v.lives}</p>`);
-    if (o.joker && withBonus) out.push(`<p class="bonus">${I('mic')} Titel + Interpret gewusst: +1 ${I('coins')}${t.jokers >= MAX_JOKERS ? ' (schon 5 – mehr gehen nicht)' : ''}</p>`);
+    if (o.joker && withBonus) out.push(`<p class="bonus">${I('mic')} Titel + Interpret gewusst: +1 ${JOKER}${t.jokers >= MAX_JOKERS ? ' (schon 5 – mehr gehen nicht)' : ''}</p>`);
     for (const d of o.sips) out.push(`<p class="drink">${I('glass')} ${esc(v.teams[d.team].name)} trinkt ${d.sips} ${plural(d.sips, 'Schluck', 'Schlucke')}</p>`);
     return out.join('');
   }
@@ -1043,8 +1044,7 @@
     return `
       <div class="big-card ${decadeClass(song.year)} ${good ? 'is-right' : 'is-wrong'}">
         <b class="big-year">${song.year}</b>
-        <span class="big-title">${esc(song.title)}</span>
-        <span class="big-artist">${esc(song.artist)}</span>
+        <span class="big-info"><span class="big-title">${esc(song.title)}</span><span class="big-artist">${esc(song.artist)}</span></span>
       </div>`;
   }
 
@@ -1070,7 +1070,7 @@
     const nextLabel = v.willEnd ? 'Zur Siegerehrung' : `Weiter ${I('next')}<small>${v.settings.variant === 'coop' ? 'nächster Song' : `${esc(next.name)} ist dran`}</small>`;
     return `
       ${finalBanner(v)}
-      <section class="stage">
+      <section class="song-stage">
         ${revealCardHtml(v)}
         ${storeLinkHtml(v.song)}
         ${resultHtml(v, false)}
@@ -1238,7 +1238,7 @@
       <p class="note center">${where}</p>
       ${exact ? yearPickerHtml(ui.year, 'phone-year') : lineHtml(v.line, { act: 'choose', pick: v.pick })}
       <form class="panel guess" data-form="place">
-        <p class="guess-head">${I('mic')} Titel + Interpret ${pro ? '<b>(Pflicht!)</b>' : `<small>richtig → +1 ${I('coins')}</small>`}</p>
+        <p class="guess-head">${I('mic')} Titel + Interpret ${pro ? '<b>(Pflicht!)</b>' : `<small>richtig → +1 ${JOKER}</small>`}</p>
         <input class="input" type="text" maxlength="80" placeholder="Titel" value="${esc(ui.guess.title)}" data-field="guess-title" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="next" />
         <input class="input" type="text" maxlength="80" placeholder="Interpret" value="${esc(ui.guess.artist)}" data-field="guess-artist" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" />
         <button class="btn btn-primary btn-big btn-wide" type="submit" ${ready ? '' : 'disabled'}>${I('check')} Einloggen${label ? `<small>${esc(label)}</small>` : '<small>erst eine Lücke antippen</small>'}</button>
@@ -1258,7 +1258,7 @@
     }
     return `
       ${head}
-      <p class="note center">${I('hand')} <b>Daneben?</b> Tipp die Lücke, in die der Song wirklich gehört – kostet ${CHALLENGE_COST} ${I('coins')}.
+      <p class="note center">${I('hand')} <b>Daneben?</b> Tipp die Lücke, in die der Song wirklich gehört – kostet ${CHALLENGE_COST} ${JOKER}.
         Liegt ${esc(t.name)} falsch und du richtig, bekommst du die Karte.</p>
       ${lineHtml(v.line, { act: 'challenge-gap', skip: v.pick, pick: ui.challengeGap })}
       <div class="go"><button class="btn btn-danger btn-big btn-wide" data-act="challenge-send" ${ui.challengeGap === null ? 'disabled' : ''}>${I('hand')} Daneben! <small>${ui.challengeGap === null ? 'erst eine Lücke wählen' : esc(T.gapLabel(v.line, ui.challengeGap))}</small></button></div>`;
@@ -1269,7 +1269,7 @@
     const mine = v.me.team;
     const lead = v.me.lead;
     return `
-      <section class="stage">
+      <section class="song-stage">
         ${revealCardHtml(v)}
         ${resultHtml(v, !lead)}
         ${namedHtml(v, lead)}
@@ -1290,11 +1290,11 @@
         <li>Ein <b>Song läuft</b>: als 30-s-Ausschnitt am Laptop oder der <b>DJ</b> spielt ihn selbst ab. Niemand sieht Titel oder Jahr.</li>
         <li>Wer dran ist, tippt die <b>Lücke</b>, in die der Song gehört – <i>vor 1982</i>, <i>1982 – 1999</i>, <i>nach 1999</i> …
             <b>Gleiches Jahr</b> wie eine Nachbarkarte zählt auf beiden Seiten als richtig.</li>
-        <li><b>${I('mic')} Bonus:</b> Titel <i>und</i> Interpret gewusst ${I('next')} <b>+1 Joker</b> ${I('coins')} (höchstens ${MAX_JOKERS}). Am Handy tippen, an einem Gerät laut sagen.</li>
-        <li><b>${I('hand')} Einspruch „Daneben!“:</b> Die anderen dürfen für 1 ${I('coins')} eine andere Lücke im Zeitstrahl der aktiven Person wählen.
+        <li><b>${I('mic')} Bonus:</b> Titel <i>und</i> Interpret gewusst ${I('next')} <b>+1 Joker</b> ${JOKER} (höchstens ${MAX_JOKERS}). Am Handy tippen, an einem Gerät laut sagen.</li>
+        <li><b>${I('hand')} Einspruch „Daneben!“:</b> Die anderen dürfen für 1 ${JOKER} eine andere Lücke im Zeitstrahl der aktiven Person wählen.
             Lag die aktive Person falsch und der Einspruch richtig, bekommt die Einspruch-Person die Karte. Wer zuerst drückt, zählt.</li>
         <li><b>${I('search')} Auflösung:</b> Richtig → die Karte bleibt. Falsch → sie ist weg.</li>
-        <li>Joker auch für <b>${I('next')} Überspringen</b> (1 ${I('coins')}, neuer Song) oder <b>${I('gift')} Karte gratis</b> (3 ${I('coins')}, wird richtig eingeordnet).</li>
+        <li>Joker auch für <b>${I('next')} Überspringen</b> (1 ${JOKER}, neuer Song) oder <b>${I('gift')} Karte gratis</b> (3 ${JOKER}, wird richtig eingeordnet).</li>
         <li>Wer zuerst das <b>Ziel</b> erreicht (Startkarte zählt mit), löst das Ende aus – die Runde wird noch zu Ende gespielt.
             Die meisten Karten gewinnen, bei Gleichstand die meisten Joker.</li>
       </ol>
@@ -1338,7 +1338,7 @@
     if (!t || !v.challengers.includes(ui.challengeTeam)) return '';
     return `
       <h2>${I('hand')} ${esc(t.name)}: Daneben!</h2>
-      <p class="note">Wohin gehört der Song wirklich? Kostet ${CHALLENGE_COST} ${I('coins')}. Liegt ${esc(v.teams[v.turn].name)} falsch und ihr richtig, bekommt ihr die Karte.</p>
+      <p class="note">Wohin gehört der Song wirklich? Kostet ${CHALLENGE_COST} ${JOKER}. Liegt ${esc(v.teams[v.turn].name)} falsch und ihr richtig, bekommt ihr die Karte.</p>
       ${lineHtml(v.line, { act: 'challenge-stage', skip: v.pick })}`;
   }
 
@@ -1412,7 +1412,7 @@
         html = homeHtml();
     }
     html += modalHtml();
-    if (ui.toast) html += `<div class="toast" role="status">${esc(ui.toast)}</div>`;
+    if (ui.toast) html += `<div class="toast" role="status">${UI.escIcons(ui.toast)}</div>`;
     window.morphdom(app, `<div id="app">${html}</div>`, {
       onBeforeElUpdated(fromEl, toEl) {
         if (fromEl === document.activeElement && fromEl.tagName === 'INPUT') {
