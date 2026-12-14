@@ -501,9 +501,9 @@
       default:
         html = homeHtml();
     }
-    if (ui.flash) html += `<div class="flash" style="${tc(ui.flash.color)}" id="flash-${ui.flash.id}" role="status">${esc(ui.flash.text)}</div>`;
+    if (ui.flash) html += `<div class="flash" style="${tc(ui.flash.color)}" id="flash-${ui.flash.id}" role="status">${UI.escIcons(ui.flash.text)}</div>`;
     html += modalHtml();
-    if (ui.toast) html += `<div class="toast" role="status">${esc(ui.toast)}</div>`;
+    if (ui.toast) html += `<div class="toast" role="status">${UI.escIcons(ui.toast)}</div>`;
     window.morphdom(app, `<div id="app">${html}</div>`, {
       onBeforeElUpdated(fromEl) {
         if (fromEl === document.activeElement && (fromEl.tagName === 'INPUT' || fromEl.tagName === 'TEXTAREA')) return false;
@@ -523,7 +523,7 @@
   /* ---------- Bausteine ---------- */
 
   function logoHtml(small) {
-    return UI.logo('Wavelength', 'gauge', small);
+    return UI.logo('Wavelength', small);
   }
 
   function switchHtml(on, key, scope) {
@@ -603,7 +603,7 @@
 
   /**
    * Die Skala mit Enden.
-   * opts: { id, input, target (sichtbar?), cover, small }
+   * opts: { id, input, target (sichtbar?), cover, small, left / right (HTML unter dem Ende, z. B. Links/Rechts-Knopf) }
    */
   function dialHtml(v, opts) {
     const o = opts || {};
@@ -621,11 +621,16 @@
     return `<div class="dial-wrap ${o.small ? 'dial-small' : ''} ${o.input ? 'dial-input' : ''} ${o.cls || ''}" style="${tc(turnColor(v))}">
       ${svg}
       <div class="dial-ends">
-        <span class="end end-left"><small>${I('back')}</small>${esc(c.scale.left)}</span>
-        <span class="end end-right">${esc(c.scale.right)}<small>${I('next')}</small></span>
+        <div class="end-col end-col-left"><span class="end end-left"><small>${I('back')}</small>${esc(c.scale.left)}</span>${o.left || ''}</div>
+        <div class="end-col end-col-right"><span class="end end-right">${esc(c.scale.right)}<small>${I('next')}</small></span>${o.right || ''}</div>
       </div>
       ${c.scale.custom ? `<div class="custom-badge">${I('pencil')} eigene Skala</div>` : ''}
     </div>`;
+  }
+
+  /** Bühne: die Skala bekommt nur den Platz, der neben Banner, Hinweis und Knöpfen übrig bleibt (siehe .dial-slot) */
+  function dialSlotHtml(v, opts) {
+    return `<div class="dial-slot">${dialHtml(v, opts)}</div>`;
   }
 
   /** Abdeckung für die Ansicht: auf beim Aufdecken, keine, wenn ich das Ziel ohnehin sehe */
@@ -918,9 +923,9 @@
     const phones = v.settings.input === 'phones';
     if (phones) {
       return `
-        <div class="center-stage clue-stage">
+        <div class="center-stage fit-stage clue-stage">
           ${turnBannerHtml(v)}
-          ${dialHtml(v, { id: c.key, cover: 'closed' })}
+          ${dialSlotHtml(v, { id: c.key, cover: 'closed' })}
           <div class="look-away small-away">
             <div class="look-away-icon" aria-hidden="true">${I('lock')}</div>
             <h2>${esc(c.giverName)} sieht das Ziel auf dem Handy</h2>
@@ -936,9 +941,9 @@
     const shown = ui.peek === c.key && c.target != null;
     if (!shown) {
       return `
-        <div class="center-stage clue-stage">
+        <div class="center-stage fit-stage clue-stage">
           ${turnBannerHtml(v)}
-          ${dialHtml(v, { id: c.key, cover: 'closed' })}
+          ${dialSlotHtml(v, { id: c.key, cover: 'closed' })}
           <div class="look-away">
             <div class="look-away-icon" aria-hidden="true">${I('eye')}</div>
             <h1>Alle wegschauen – nur ${esc(c.giverName)}!</h1>
@@ -948,9 +953,9 @@
         </div>`;
     }
     return `
-      <div class="center-stage clue-stage">
+      <div class="center-stage fit-stage clue-stage">
         ${turnBannerHtml(v, 'nur du schaust')}
-        ${dialHtml(v, { id: c.key, target: c.target, cover: 'none' })}
+        ${dialSlotHtml(v, { id: c.key, target: c.target, cover: 'none' })}
         <p class="muted center">Sag einen Begriff, der genau dort auf der Skala liegt – <b>keine Zahlen</b>, keine Wörter der Skala.</p>
         <div class="stage-actions">
           ${c.rerollsLeft > 0 ? `<button class="btn btn-ghost btn-small" data-act="reroll" data-at="${esc(c.key)}">${I('shuffle')} Andere Skala (1×)</button>` : ''}
@@ -980,10 +985,12 @@
     const phones = v.settings.input === 'phones';
     const team = c.team ? teamOf(v, c.team) : null;
     return `
-      <div class="center-stage dial-stage">
-        ${turnBannerHtml(v, team ? `${esc(team.name)} dreht den Zeiger` : 'dreht den Zeiger')}
-        ${clueBoxHtml(v, true)}
-        ${dialHtml(v, { id: c.key, cover: 'closed', input: true })}
+      <div class="center-stage fit-stage dial-stage">
+        <div class="stage-head">
+          ${turnBannerHtml(v, team ? `${esc(team.name)} dreht den Zeiger` : 'dreht den Zeiger')}
+          ${clueBoxHtml(v, true)}
+        </div>
+        ${dialSlotHtml(v, { id: c.key, cover: 'closed', input: true })}
         ${timerHtml(c.timer, true)}
         ${
           phones
@@ -998,13 +1005,15 @@
 
   /* ---------- Links / rechts ---------- */
 
-  function sideButtonsHtml(v, act, mine) {
+  function sideButtonHtml(v, act, side, mine) {
     const c = v.cur;
-    const n = (side) => (act === 'vote' || v.settings.input === 'phones' ? `<span class="side-count">${c.votes[side]}</span>` : '');
-    return `<div class="side-btns">
-      <button class="btn side-btn side-left ${mine === 'left' ? 'is-mine' : ''}" data-act="${act}" data-side="left" data-at="${esc(c.key)}">${I('back')} Links${n('left')}</button>
-      <button class="btn side-btn side-right ${mine === 'right' ? 'is-mine' : ''}" data-act="${act}" data-side="right" data-at="${esc(c.key)}">Rechts ${I('next')}${n('right')}</button>
-    </div>`;
+    const n = act === 'vote' || v.settings.input === 'phones' ? `<span class="side-count">${c.votes[side]}</span>` : '';
+    const label = side === 'left' ? `${I('back')} Links${n}` : `Rechts ${I('next')}${n}`;
+    return `<button class="btn side-btn side-${side} ${mine === side ? 'is-mine' : ''}" data-act="${act}" data-side="${side}" data-at="${esc(c.key)}">${label}</button>`;
+  }
+
+  function sideButtonsHtml(v, act, mine) {
+    return `<div class="side-btns">${sideButtonHtml(v, act, 'left', mine)}${sideButtonHtml(v, act, 'right', mine)}</div>`;
   }
 
   function sideStageHtml(v) {
@@ -1014,24 +1023,24 @@
     const waiting = c.opponents.filter((pid) => !c.votes.by.includes(pid) && (player(v, pid) || {}).online);
     const total = c.votes.left + c.votes.right;
     return `
-      <div class="center-stage side-stage">
-        <div class="turn" style="${tc(other.color)}">
-          <span class="turn-icon" aria-hidden="true">${I('thinking')}</span>
-          <div><b>${esc(other.name)} tippt</b><small>Liegt das Ziel links oder rechts vom Zeiger? Richtig = 1 Punkt</small></div>
+      <div class="center-stage fit-stage side-stage">
+        <div class="stage-head">
+          <div class="turn" style="${tc(other.color)}">
+            <span class="turn-icon" aria-hidden="true">${I('thinking')}</span>
+            <div><b>${esc(other.name)} tippt</b><small>Liegt das Ziel links oder rechts vom Zeiger? Richtig = 1 Punkt</small></div>
+          </div>
+          ${clueBoxHtml(v, false)}
         </div>
-        ${clueBoxHtml(v, false)}
-        ${dialHtml(v, { id: c.key, cover: 'closed' })}
+        ${dialSlotHtml(v, { id: c.key, cover: 'closed', left: sideButtonHtml(v, 'side', 'left'), right: sideButtonHtml(v, 'side', 'right') })}
         ${
           phones
             ? `<p class="muted center">${total ? `${total} ${plural(total, 'Stimme', 'Stimmen')}` : 'Noch keine Stimmen'}${waiting.length ? ` · warte auf ${waiting.map((pid) => esc(nameOf(v, pid))).join(', ')}` : ''}</p>
-               ${sideButtonsHtml(v, 'side', null)}
                <div class="stage-actions">
                  ${total ? `<button class="btn btn-ghost btn-small" data-act="close-side" data-at="${esc(c.key)}">${I('next')} Jetzt auswerten (Mehrheit)</button>` : ''}
                  <button class="btn btn-ghost btn-small" data-act="side" data-side="" data-at="${esc(c.key)}">Kein Tipp</button>
                </div>
                <p class="muted small center">Die Handys stimmen ab – oder hier direkt anklicken, was ${esc(other.name)} ruft.</p>`
-            : `${sideButtonsHtml(v, 'side', null)}
-               <div class="stage-actions"><button class="btn btn-ghost btn-small" data-act="side" data-side="" data-at="${esc(c.key)}">Kein Tipp</button></div>`
+            : `<div class="stage-actions"><button class="btn btn-ghost btn-small" data-act="side" data-side="" data-at="${esc(c.key)}">Kein Tipp</button></div>`
         }
       </div>`;
   }
@@ -1082,9 +1091,9 @@
     const p = POINTS[r.points];
     const team = c.team ? teamOf(v, c.team) : null;
     return `
-      <div class="center-stage reveal" id="rv-${esc(c.key)}">
+      <div class="center-stage fit-stage reveal" id="rv-${esc(c.key)}">
         ${clueBoxHtml(v, false)}
-        ${dialHtml(v, { id: c.key, target: c.target, cover: 'open', cls: 'is-reveal' })}
+        ${dialSlotHtml(v, { id: c.key, target: c.target, cover: 'open', cls: 'is-reveal' })}
         <div class="result reveal-after" style="${tc(p.color)};--d:1.1s">
           <span class="result-num">${r.points}</span>
           <div><b>${UI.icon(p.icon)} ${p.label}</b><small>${r.points ? `${r.points} ${plural(r.points, 'Punkt', 'Punkte')} für ${team ? esc(team.name) : 'euch'}` : 'Keine Punkte'} · ${deg(r.deviation)} daneben</small></div>

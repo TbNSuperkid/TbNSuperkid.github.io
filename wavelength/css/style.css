@@ -13,11 +13,16 @@
   --violet: #6366f1;
   --wl-left: #2dd4bf;
   --wl-right: #f472b6;
-  --wl-face: #1b2550;
+  --wl-face: #140a24;
   --wl-pointer: #ff3b5c;
-  --wl-b2: #facc15;
-  --wl-b3: #fb923c;
-  --wl-b4: #f43f5e;
+  --wl-b2: #ffd319;
+  --wl-b3: #ff901f;
+  --wl-b4: #ff2975;
+}
+
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/wavelength/card.jpg');
 }
 
 /* ---------- Teamfarben ---------- */
@@ -145,9 +150,110 @@
   width: min(100%, 860px);
   margin: 0 auto;
 }
-.stage .dial-wrap {
-  width: min(100%, 860px, calc((100svh - 440px) * 1.87));
-  min-width: min(100%, 420px);
+/* Bühne im Spiel: alles passt auf einen Bildschirm. Die Skala bekommt nur den Platz,
+   der neben Banner, Hinweis und Knöpfen übrig bleibt (.dial-slot misst ihn per Container-Query). */
+.stage.phase-clue,
+.stage.phase-dial,
+.stage.phase-side,
+.stage.phase-reveal {
+  height: 100svh;
+}
+.stage.phase-clue .stage-main,
+.stage.phase-dial .stage-main,
+.stage.phase-side .stage-main,
+.stage.phase-reveal .stage-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-width: 1600px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.fit-stage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  gap: 14px;
+}
+.stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 28px;
+}
+.stage .clue-big b {
+  font-size: clamp(2rem, 4.5vh, 3rem);
+  line-height: 1.15;
+}
+/* „Nächste Skala“ schwebt unten rechts neben dem Ergebnis – im Querformat braucht es dafür keinen Platz unten */
+@media (min-width: 900px) and (orientation: landscape) {
+  .fit-stage.reveal {
+    padding-bottom: 0;
+  }
+}
+.dial-slot {
+  flex: 1 1 0;
+  min-height: 160px;
+  width: 100%;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+/* Querformat: Enden (und Links/Rechts-Knöpfe) links und rechts neben der Skala */
+.dial-slot .dial-wrap {
+  --end-w: clamp(140px, 12vw, 240px);
+  display: grid;
+  grid-template-columns: var(--end-w) auto var(--end-w);
+  align-items: end;
+  column-gap: 20px;
+  width: auto;
+  margin: 0;
+}
+.dial-slot .wl-dial {
+  grid-column: 2;
+  grid-row: 1;
+  width: min(1000px, calc(100cqh * 400 / 214), calc(100cqw - 2 * var(--end-w) - 40px));
+}
+.dial-slot .dial-ends {
+  display: contents;
+}
+.dial-slot .end-col {
+  grid-row: 1;
+  max-width: none;
+  padding-bottom: 6px;
+}
+.dial-slot .end-col-left {
+  grid-column: 1;
+}
+.dial-slot .end-col-right {
+  grid-column: 3;
+}
+.dial-slot .end {
+  font-size: clamp(1.05rem, 1.6vw, 1.7rem);
+}
+.dial-slot .side-btn {
+  width: 100%;
+  font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+  padding: 0.6em 0.7em;
+}
+/* Hochformat (Tablet als Bühne): Enden wieder unter der Skala */
+@media (max-width: 899px), (orientation: portrait) {
+  .dial-slot .dial-wrap {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 10px;
+  }
+  .dial-slot .wl-dial {
+    grid-column: 1 / -1;
+    width: min(100cqw, 880px, calc((100cqh - 110px) * 400 / 214));
+  }
+  .dial-slot .end-col {
+    grid-row: 2;
+  }
+  .dial-slot .end-col-right {
+    grid-column: 2;
+  }
 }
 .dial-small {
   width: min(100%, 360px);
@@ -176,27 +282,36 @@
 .wl-face {
   fill: var(--wl-face);
 }
+/* Rahmen, Abdeckung (Sonne), Zeiger und Knopf sind Bilder: img/skala-*.webp (Neon/Synthwave, ComfyUI) */
+.wl-frame,
+.wl-frame-front,
+.wl-pointer-img,
+.wl-hub-img {
+  pointer-events: none;
+}
+/* Teamfarbe: weicher Schein rund ums Gehäuse (Form aus img/skala-schein.webp) */
+.wl-glow {
+  fill: var(--team, #38bdf8);
+  opacity: 0.85;
+  pointer-events: none;
+}
+/* nur für den Tastatur-Fokus sichtbar */
 .wl-rim {
   fill: none;
-  stroke: color-mix(in srgb, var(--team, #38bdf8) 70%, #ffffff);
-  stroke-width: 5;
-  stroke-linejoin: round;
-}
-.wl-base {
-  stroke: color-mix(in srgb, var(--team, #38bdf8) 70%, #ffffff);
-  stroke-width: 5;
-  stroke-linecap: round;
+  stroke: none;
+  stroke-width: 3;
 }
 .wl-tick {
-  stroke: rgba(255, 255, 255, 0.28);
+  stroke: rgba(255, 236, 250, 0.32);
   stroke-width: 1.5;
 }
 .wl-tick.is-long {
-  stroke: rgba(255, 255, 255, 0.5);
+  stroke: rgba(255, 236, 250, 0.62);
   stroke-width: 2.5;
 }
+/* Streifen: Verlauf von innen (dunkel) nach außen (Neon), helle Kante, Schein dahinter */
 .wl-band {
-  stroke: rgba(13, 18, 38, 0.35);
+  stroke: rgba(20, 6, 36, 0.45);
   stroke-width: 1;
 }
 .wl-b2 {
@@ -208,28 +323,57 @@
 .wl-b4 {
   fill: var(--wl-b4);
 }
+.wl-s2 {
+  --c: var(--wl-b2);
+}
+.wl-s3 {
+  --c: var(--wl-b3);
+}
+.wl-s4 {
+  --c: var(--wl-b4);
+}
+.wl-s {
+  stop-color: var(--c);
+}
+.wl-s.is-mid {
+  stop-color: color-mix(in srgb, var(--c) 82%, #2a0838);
+}
+.wl-s.is-deep {
+  stop-color: color-mix(in srgb, var(--c) 35%, #14041f);
+}
+.wl-band-edge {
+  fill: none;
+  stroke-width: 2.5;
+}
+.wl-e2 {
+  stroke: color-mix(in srgb, var(--wl-b2) 50%, #ffffff);
+}
+.wl-e3 {
+  stroke: color-mix(in srgb, var(--wl-b3) 50%, #ffffff);
+}
+.wl-e4 {
+  stroke: color-mix(in srgb, var(--wl-b4) 50%, #ffffff);
+}
+.wl-band-glow {
+  fill: var(--wl-b4);
+  opacity: 0.5;
+}
 .wl-band-num {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 15px;
-  fill: rgba(13, 18, 38, 0.75);
+  fill: rgba(20, 6, 36, 0.8);
 }
 .wl-cover {
   transform-box: view-box;
-  transform-origin: 200px 202px;
+  transform-origin: 200px 200px;
 }
-.wl-cover-a {
-  fill: #2b3a7c;
-}
-.wl-cover-b {
-  fill: #334490;
-}
-.wl-cover-hub {
-  fill: #1b2550;
+.wl-cover-fill {
+  fill: #2a0b3d;
 }
 .wl-cover-q {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 64px;
-  fill: rgba(255, 255, 255, 0.16);
+  fill: rgba(255, 255, 255, 0.28);
 }
 .wl-cover.is-open {
   animation: fanOpen 1.1s cubic-bezier(0.5, 0, 0.3, 1) 0.15s forwards;
@@ -241,21 +385,11 @@
 }
 .wl-pointer {
   transform-box: view-box;
-  transform-origin: 200px 202px;
+  transform-origin: 200px 200px;
   transition: transform 0.12s linear;
 }
 .wl-pointer.is-dragging {
   transition: none;
-}
-.wl-pointer-line {
-  stroke: var(--wl-pointer);
-  stroke-width: 7;
-  stroke-linecap: round;
-}
-.wl-pointer-tip {
-  fill: #fff;
-  stroke: var(--wl-pointer);
-  stroke-width: 4;
 }
 .wl-ghost line {
   stroke: rgba(255, 255, 255, 0.35);
@@ -263,19 +397,17 @@
   stroke-dasharray: 6 6;
 }
 .wl-hub {
-  fill: var(--wl-pointer);
-  stroke: #fff;
-  stroke-width: 4;
+  fill: #14081f;
 }
 .wl-hit {
   fill: transparent;
 }
-.is-reveal .wl-pointer-line {
+.is-reveal .wl-pointer-img {
   animation: blink 0.5s ease-in-out 1.3s 3;
 }
 @keyframes blink {
   50% {
-    stroke: #fff;
+    opacity: 0.3;
   }
 }
 .dial-ends {
@@ -284,11 +416,21 @@
   gap: 12px;
   margin-top: 10px;
 }
+.end-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 48%;
+}
+.end-col-right {
+  align-items: flex-end;
+}
 .end {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  max-width: 48%;
+  max-width: 100%;
   font-weight: 600;
   font-size: clamp(1.05rem, 2.6vw, 1.9rem);
   line-height: 1.1;
@@ -315,8 +457,11 @@
 .phone .end,
 .dial-small .end {
   font-size: 1rem;
-  max-width: 49%;
   padding: 0.35em 0.6em;
+}
+.phone .end-col,
+.dial-small .end-col {
+  max-width: 49%;
 }
 .custom-badge {
   position: absolute;
@@ -356,6 +501,7 @@
   align-items: stretch;
 }
 .cats {
+  width: 100%; /* sonst misst .setting (flex-wrap) das Grid zu schmal und die Kacheln werden riesig hoch */
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
   gap: 8px;

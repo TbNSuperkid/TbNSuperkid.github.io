@@ -2,14 +2,22 @@
  * Service Worker: speichert das Spiel im Browser, damit „Ein Gerät“ ohne Internet läuft.
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'wavelength-v2';
+const CACHE = 'wavelength-v7';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/wavelength/card.jpg',
   'css/style.css',
+  'img/skala-rahmen.webp',
+  'img/skala-rand.webp',
+  'img/skala-abdeckung.webp',
+  'img/skala-zeiger.webp',
+  'img/skala-knopf.webp',
+  'img/skala-schein.webp',
   'js/skalen/klassisch.js',
   'js/skalen/meinung.js',
   'js/skalen/kultur.js',
