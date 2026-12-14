@@ -2,14 +2,35 @@
  * Service Worker: speichert die Seite im Browser, damit der Offline-Modus
  * auch ohne Internet funktioniert. Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'guesstheword-v2';
+const CACHE = 'guesstheword-v7';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/guess-the-word/card.jpg',
   'css/style.css',
+  'img/pixel/tile-start.png',
+  'img/pixel/tile-ziel.png',
+  'img/pixel/tile-erklaeren.png',
+  'img/pixel/tile-zeichnen.png',
+  'img/pixel/tile-pantomime.png',
+  'img/pixel/pawn-rot.png',
+  'img/pixel/pawn-blau.png',
+  'img/pixel/pawn-gruen.png',
+  'img/pixel/pawn-gelb.png',
+  'img/pixel/icon-erklaeren.png',
+  'img/pixel/icon-zeichnen.png',
+  'img/pixel/icon-pantomime.png',
+  'img/pixel/digits.png',
+  'img/pixel/back-leicht.png',
+  'img/pixel/back-mittel.png',
+  'img/pixel/back-schwer.png',
+  'img/pixel/front-leicht.png',
+  'img/pixel/front-mittel.png',
+  'img/pixel/front-schwer.png',
   '../shared/config.js',
   'js/words/erklaeren.js',
   'js/words/zeichnen.js',

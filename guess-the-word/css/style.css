@@ -19,6 +19,11 @@
   --topbar: 56px;
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/guess-the-word/card.jpg');
+}
+
 /* ---------- Team- / Kategorie-Farben als Variablen ---------- */
 
 .team-rot {
@@ -364,24 +369,37 @@
   pointer-events: none;
   z-index: 3;
 }
+/* Eine Figur: .pawn sitzt mit dem Fußpunkt auf dem Feld, .pawn-body ist das Bild */
 .pawn {
   position: absolute;
   top: 0;
   left: 0;
-  width: var(--pawn, 24px);
-  height: var(--pawn, 24px);
-  margin: calc(var(--pawn, 24px) / -2) 0 0 calc(var(--pawn, 24px) / -2);
+  width: var(--pawn-w, 24px);
+  height: var(--pawn-h, 34px);
+  margin: calc(var(--pawn-h, 34px) * -0.97) 0 0 calc(var(--pawn-w, 24px) / -2);
   will-change: transform;
 }
-.pawn::before {
-  content: '';
+.pawn-body {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.75);
-  border: max(2px, calc(var(--pawn, 24px) * 0.12)) solid #fff;
+  background: center bottom / contain no-repeat;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
 }
-.pawn.is-turn::before {
+.pawn-shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -9%;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
+}
+.pawn.is-turn .pawn-shadow {
+  background: radial-gradient(closest-side, var(--team), transparent);
+  animation: pawnGlow 0.9s ease-in-out infinite;
+}
+.pawn.is-turn .pawn-body {
   animation: pawnBounce 0.9s ease-in-out infinite;
 }
 .pawn-rot {
@@ -399,11 +417,134 @@
 @keyframes pawnBounce {
   0%,
   100% {
-    transform: translateY(0);
+    translate: 0 0;
   }
   50% {
-    transform: translateY(-28%);
+    translate: 0 -16%;
   }
+}
+@keyframes pawnGlow {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Pixel-Figuren: Sprite-Sheet mit 4 Lauf-Bildern × 3 Richtungen (vorne, hinten, seitlich) */
+.pawns-pixel .pawn-body {
+  background-size: 400% 300%;
+  background-position: 0 0;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35));
+}
+.pawns-pixel .pawn-rot .pawn-body {
+  background-image: url('../img/pixel/pawn-rot.png');
+}
+.pawns-pixel .pawn-blau .pawn-body {
+  background-image: url('../img/pixel/pawn-blau.png');
+}
+.pawns-pixel .pawn-gruen .pawn-body {
+  background-image: url('../img/pixel/pawn-gruen.png');
+}
+.pawns-pixel .pawn-gelb .pawn-body {
+  background-image: url('../img/pixel/pawn-gelb.png');
+}
+.pawns-pixel .face-u .pawn-body {
+  background-position-y: 50%;
+}
+.pawns-pixel .face-r .pawn-body,
+.pawns-pixel .face-l .pawn-body {
+  background-position-y: 100%;
+}
+.pawns-pixel .face-l .pawn-body {
+  transform: scaleX(-1);
+}
+.pawns-pixel .pawn.walking .pawn-body {
+  animation: pixelWalk 0.42s steps(4) infinite;
+}
+@keyframes pixelWalk {
+  from {
+    background-position-x: 0%;
+  }
+  to {
+    background-position-x: 133.333%;
+  }
+}
+
+/* ---------- Spielbrett im Pixel-Look: Felder als Bildkacheln (32 × 32 px), Icon & Nummer per Code ---------- */
+
+.board.look-pixel {
+  --u: calc(var(--cell) / 32); /* ein Pixel der Feldgrafik */
+}
+.board.look-pixel .tile {
+  background: var(--tile-img) center / 100% 100% no-repeat;
+  padding-bottom: calc(var(--u) * 4);
+  border-radius: calc(var(--u) * 4);
+  image-rendering: pixelated;
+}
+.look-pixel .tile-erklaeren {
+  --tile-img: url('../img/pixel/tile-erklaeren.png');
+}
+.look-pixel .tile-zeichnen {
+  --tile-img: url('../img/pixel/tile-zeichnen.png');
+}
+.look-pixel .tile-pantomime {
+  --tile-img: url('../img/pixel/tile-pantomime.png');
+}
+.look-pixel .tile-start {
+  --tile-img: url('../img/pixel/tile-start.png');
+}
+.look-pixel .tile-ziel {
+  --tile-img: url('../img/pixel/tile-ziel.png');
+}
+.look-pixel .tile-icon {
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  font-size: 0;
+  line-height: 0;
+}
+.look-pixel .tile-icon .px-icon {
+  width: 100%;
+  height: 100%;
+  vertical-align: top;
+}
+/* Feldnummer in Pixel-Schrift: Ziffern-Sprite mit 10 Ziffern à 5 × 7 px */
+.px-num {
+  position: absolute;
+  top: calc(var(--u) * 2);
+  left: calc(var(--u) * 2);
+  display: flex;
+}
+.pxd {
+  width: calc(var(--u) * 5);
+  height: calc(var(--u) * 7);
+  margin-right: calc(var(--u) * -1);
+  background: url('../img/pixel/digits.png') no-repeat;
+  background-size: calc(var(--u) * 50) calc(var(--u) * 7);
+  background-position: calc(var(--d) * var(--u) * -5) 0;
+  image-rendering: pixelated;
+}
+
+/* Pixel-Icons der Kategorien (Felder, Kategorie-Knöpfe, Badges, Karten, Verlauf) */
+.px-icon {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
+  vertical-align: -0.2em;
+}
+.px-erklaeren {
+  background-image: url('../img/pixel/icon-erklaeren.png');
+}
+.px-zeichnen {
+  background-image: url('../img/pixel/icon-zeichnen.png');
+}
+.px-pantomime {
+  background-image: url('../img/pixel/icon-pantomime.png');
 }
 
 /* ---------- Brett-Mitte ---------- */
@@ -1480,4 +1621,109 @@
   gap: 8px;
   border-left: 3px solid var(--team);
   padding: 8px 12px;
+}
+
+/* ---------- Karten im Pixel-Look: Rücken mit 1/2/3 Sternen, Vorderseite mit Pixel-Rahmen ---------- */
+
+.diff-leicht {
+  --back: url('../img/pixel/back-leicht.png');
+  --front: url('../img/pixel/front-leicht.png');
+}
+.diff-mittel {
+  --back: url('../img/pixel/back-mittel.png');
+  --front: url('../img/pixel/front-mittel.png');
+}
+.diff-schwer {
+  --back: url('../img/pixel/back-schwer.png');
+  --front: url('../img/pixel/front-schwer.png');
+}
+.stack .sc,
+.stack .sc-top {
+  border: 0;
+  border-radius: 0;
+  background: var(--back) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.stacks.can-pick .stack:hover .sc-top,
+.stacks.can-pick .stack:focus-visible .sc-top {
+  box-shadow: none;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+}
+.card-face {
+  border-radius: 0;
+  box-shadow: none;
+}
+.card-back {
+  border: 0;
+  background: var(--back) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.card-front {
+  --pu: 4px;
+  border: calc(var(--pu) * 4) solid transparent;
+  border-image: var(--front) 4 fill / calc(var(--pu) * 4) stretch;
+  background: none;
+  color: #241a2e;
+  image-rendering: pixelated;
+}
+.cat-btn .px-icon,
+.cat-badge-icon .px-icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* ---------- Namen, die shared/ui.css mit anderer Bedeutung benutzt: hier eingegrenzt wiederhergestellt ---------- */
+
+/* Brett-Mitte: Banner, Kategorie, Kartenstapel und Hinweis mit Luft dazwischen */
+.board-center .center {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 4.5cqh, 32px);
+  padding: clamp(8px, 3cqmin, 22px);
+  text-align: center;
+}
+.board-center .turn-banner {
+  max-width: 100%;
+}
+.board-center .stacks {
+  margin-top: clamp(6px, 3cqh, 22px);
+}
+
+/* Karte, Countdown & Knöpfe liegen als Ebene über dem Brett – nichts rutscht mehr nach unten */
+#stage.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  overflow-y: auto;
+  background: rgba(12, 7, 32, 0.72);
+  backdrop-filter: blur(6px);
+  animation: stageIn 0.25s ease;
+}
+@keyframes stageIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Countdown-Ring neben der Karte (die Zahl sitzt im Ring, nicht in der Brett-Mitte) */
+#stage .timer {
+  position: relative;
+  display: block;
+  width: 150px;
+  height: 150px;
+}
+.remote-timer .timer {
+  position: relative;
+  display: block;
+}
+/* Begriff auf der Ergebnis-Karte: dunkle Schrift auf dem hellen Feld */
+.rc-term {
+  color: #241a2e;
 }

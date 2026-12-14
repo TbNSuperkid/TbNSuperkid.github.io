@@ -20,6 +20,10 @@
     pantomime: { label: 'Pantomime', icon: 'sparkles', verb: 'stellt dar', rule: 'Darstellen ohne Worte & Geräusche' },
   };
   const DIFF = { leicht: 'Leicht', mittel: 'Mittel', schwer: 'Schwer' };
+  /** Pixel-Icon einer Kategorie (img/pixel/icon-*.png) */
+  const px = (cat) => `<span class="px-icon px-${cat}" aria-hidden="true"></span>`;
+  /** Zahl in Pixel-Schrift (Ziffern-Sprite img/pixel/digits.png) */
+  const pxNum = (n) => `<span class="px-num" aria-hidden="true">${String(n).split('').map((d) => `<span class="pxd" style="--d:${d}"></span>`).join('')}</span>`;
   const TEAM_COLOR = { rot: '#ef4444', blau: '#3b82f6', gruen: '#22c55e', gelb: '#facc15' };
   const PEN_COLORS = ['#1f2937', '#ef4444', '#2563eb', '#16a34a', '#f59e0b', '#8b5cf6', '#92400e'];
   const PEN_WIDTHS = [0.005, 0.009, 0.016];
@@ -496,7 +500,7 @@
   /* ---------- Startseite ---------- */
 
   function logoHtml(small) {
-    return UI.logo('Guess the word!', 'speak', small);
+    return UI.logo('Guess the word!', small);
   }
 
   function homeHtml() {
@@ -833,15 +837,14 @@
         const { c, r } = cellOf(i, L.cols, L.rows);
         const arrow = arrowOf(i, n, L.cols, L.rows);
         let inner;
-        if (cat === 'start') inner = '<span class="tile-big">START</span>';
-        else if (cat === 'ziel') inner = `<span class="tile-big">ZIEL</span><span class="tile-flag">${I('flag')}</span>`;
-        else inner = `<span class="tile-icon">${UI.icon(CAT[cat].icon)}</span><span class="tile-no">${i}</span>`;
+        if (cat === 'start' || cat === 'ziel') inner = '';
+        else inner = `<span class="tile-icon">${px(cat)}</span>${pxNum(i)}`;
         const active = i === activeField && ['choose', 'card', 'running', 'timeout'].includes(v.phase);
         return `<div class="tile tile-${cat} ${active ? 'tile-active' : ''} arrow-${arrow}" style="grid-column:${c + 1};grid-row:${r + 1};${active ? `--team:${TEAM_COLOR[activeTeam]}` : ''}" title="${cat === 'start' ? 'Start – Kategorie frei wählbar' : cat === 'ziel' ? 'Ziel' : 'Feld ' + i + ': ' + CAT[cat].label}">${inner}</div>`;
       })
       .join('');
     return `
-      <div class="board" id="board" style="--cols:${L.cols};--rows:${L.rows};--cell:${L.cell}px;--gap:${L.gap}px">
+      <div class="board look-pixel pawns-pixel" id="board" style="--cols:${L.cols};--rows:${L.rows};--cell:${L.cell}px;--gap:${L.gap}px">
         ${tiles}
         <div class="board-center" style="grid-column:2 / ${L.cols};grid-row:2 / ${L.rows}">${centerHtml(v)}</div>
         <div class="pawns" id="pawns" data-keep></div>
@@ -880,11 +883,11 @@
         <div class="cat-choose">
           <p class="center-hint">${I('star')} Startfeld: ${me.canTurn ? 'Wählt eine Kategorie!' : `${teamLabel(team)} wählt eine Kategorie…`}</p>
           <div class="cat-buttons">
-            ${CATS.map((c) => `<button class="cat-btn cat-${c}" data-act="category" data-cat="${c}" ${me.canTurn ? '' : 'disabled'}><span>${UI.icon(CAT[c].icon)}</span>${CAT[c].label}</button>`).join('')}
+            ${CATS.map((c) => `<button class="cat-btn cat-${c}" data-act="category" data-cat="${c}" ${me.canTurn ? '' : 'disabled'}><span>${px(c)}</span>${CAT[c].label}</button>`).join('')}
           </div>
         </div>`;
     } else {
-      catHtml = `<div class="cat-badge cat-${t.cat}"><span class="cat-badge-icon">${UI.icon(CAT[t.cat].icon)}</span><span>${CAT[t.cat].label}</span></div>`;
+      catHtml = `<div class="cat-badge cat-${t.cat}"><span class="cat-badge-icon">${px(t.cat)}</span><span>${CAT[t.cat].label}</span></div>`;
     }
 
     const stacks = stacksHtml(t, canPick, choosing);
@@ -915,7 +918,7 @@
         <button class="stack diff-${d} ${picked ? 'picked' : ''}" data-act="draw" data-diff="${d}" ${canPick ? '' : 'disabled'} aria-label="${DIFF[d]} – ${POINTS[d]} Punkte">
           <span class="stack-cards" style="--layers:${layers}">
             ${Array.from({ length: layers }, (_, i) => `<span class="sc" style="--k:${layers - i}"></span>`).join('')}
-            <span class="sc sc-top"><span class="sc-logo">?</span><span class="sc-pts">${POINTS[d]}</span></span>
+            <span class="sc sc-top"></span>
           </span>
           <span class="stack-label">${DIFF[d]}</span>
           <span class="stack-points">${POINTS[d]} Punkte</span>
@@ -948,7 +951,7 @@
           <div class="rc-title">${r.success ? `Erraten! +${r.points}` : 'Nicht erraten'}</div>
           <div class="rc-sub">${sub}</div>
           <div class="rc-term">
-            <small>${r.cat ? CAT[r.cat].icon + ' ' + CAT[r.cat].label : ''} · ${DIFF[r.diff] || ''}</small>
+            <small>${r.cat ? px(r.cat) + ' ' + CAT[r.cat].label : ''} · ${DIFF[r.diff] || ''}</small>
             <b>${esc(r.term)}</b>
             ${r.guessedBy ? `<small>${I('lightbulb')} ${esc(r.guessedBy)} hat es erraten</small>` : ''}
           </div>
@@ -1019,7 +1022,7 @@
           <span class="log-dot"></span>
           <span class="log-icon">${l.success ? I('check') : I('x')}</span>
           <span class="log-term">${esc(l.term)}</span>
-          <span class="log-meta">${CAT[l.cat] ? CAT[l.cat].icon : ''} ${esc(l.explainer)}${l.success ? ` · +${l.points}` : ''}</span>
+          <span class="log-meta">${CAT[l.cat] ? px(l.cat) : ''} ${esc(l.explainer)}${l.success ? ` · +${l.points}` : ''}</span>
         </li>`
       )
       .join('');
@@ -1051,7 +1054,7 @@
     const card = hideFront ? null : t.card;
     const front = card
       ? `
-        <div class="card-cat cat-${t.cat}">${UI.icon(CAT[t.cat].icon)} ${CAT[t.cat].label}</div>
+        <div class="card-cat cat-${t.cat}">${px(t.cat)} ${CAT[t.cat].label}</div>
         <div class="card-term" data-testid="card-term">${esc(card.term)}</div>
         ${
           t.cat === 'erklaeren' && card.taboo && card.taboo.length
@@ -1063,11 +1066,7 @@
     return `
       <div class="card-fly" id="card-fly">
         <div class="card3d diff-${t.diff} ${revealed ? 'is-flipped' : ''}">
-          <div class="card-face card-back">
-            <span class="cb-logo">GUESS THE<br />WORD!</span>
-            <span class="cb-diff">${DIFF[t.diff]}</span>
-            <span class="cb-pts">${POINTS[t.diff]}</span>
-          </div>
+          <div class="card-face card-back" aria-label="${DIFF[t.diff]} – ${POINTS[t.diff]} Punkte"></div>
           <div class="card-face card-front">${front}</div>
         </div>
       </div>`;
@@ -1110,7 +1109,7 @@
         <span class="sh-team">${teamLabel(team)}</span>
         <span class="sh-sep">·</span>
         <span>${I('mic')} ${offline || t.explainer !== me.id ? explainerName : 'Du'}</span>
-        <span class="cat-chip cat-${t.cat}">${UI.icon(CAT[t.cat].icon)} ${CAT[t.cat].label}</span>
+        <span class="cat-chip cat-${t.cat}">${px(t.cat)} ${CAT[t.cat].label}</span>
         <span class="pts-chip diff-${t.diff}">${POINTS[t.diff]} P.</span>
       </div>`;
 
@@ -1279,7 +1278,7 @@
           <div class="rt-player">${I('mic')} ${name}</div>
           ${
             t.cat
-              ? `<div class="cat-badge cat-${t.cat}"><span class="cat-badge-icon">${UI.icon(CAT[t.cat].icon)}</span><span>${CAT[t.cat].label}</span></div>`
+              ? `<div class="cat-badge cat-${t.cat}"><span class="cat-badge-icon">${px(t.cat)}</span><span>${CAT[t.cat].label}</span></div>`
               : ''
           }
         </div>`
@@ -1288,14 +1287,14 @@
           <span class="team-dot"></span>
           <span class="sh-team">${esc(team.name)}</span>
           <span>${I('mic')} ${name}</span>
-          <span class="cat-chip cat-${t.cat}">${UI.icon(CAT[t.cat].icon)} ${CAT[t.cat].label}</span>
+          <span class="cat-chip cat-${t.cat}">${px(t.cat)} ${CAT[t.cat].label}</span>
         </div>`;
 
       if (v.phase === 'choose') {
         const chooser =
           t.catFree && !t.cat
             ? `<p class="remote-hint">${I('star')} Startfeld – wählt eine Kategorie:</p>
-               <div class="cat-buttons">${CATS.map((c) => `<button class="cat-btn cat-${c}" data-act="category" data-cat="${c}"><span>${UI.icon(CAT[c].icon)}</span>${CAT[c].label}</button>`).join('')}</div>`
+               <div class="cat-buttons">${CATS.map((c) => `<button class="cat-btn cat-${c}" data-act="category" data-cat="${c}"><span>${px(c)}</span>${CAT[c].label}</button>`).join('')}</div>`
             : `<p class="remote-hint">Nur <b>${name}</b> schaut aufs Handy! Wählt einen Stapel:</p>`;
         body = `
           ${banner}
@@ -1524,12 +1523,33 @@
 
   const PAWN_OFFSETS = { rot: [-1, -1], blau: [1, -1], gruen: [-1, 1], gelb: [1, 1] };
 
+  /** Fußpunkt einer Figur: Feldmitte, je Team leicht versetzt, damit sich vier Figuren nicht verdecken */
   function pawnXY(i, L, teamId) {
     const { c, r } = cellOf(i, L.cols, L.rows);
     const step = L.cell + L.gap;
     const off = PAWN_OFFSETS[teamId] || [0, 0];
-    const d = L.cell * 0.2;
-    return { x: c * step + L.cell / 2 + off[0] * d, y: r * step + L.cell / 2 + off[1] * d };
+    return {
+      x: c * step + L.cell / 2 + off[0] * L.cell * 0.2,
+      y: r * step + L.cell * 0.68 + off[1] * L.cell * 0.1,
+    };
+  }
+
+  /** Pixel-Figuren in ganzen Vielfachen von 16 px, damit die Pixel scharf bleiben */
+  function pawnSize(L) {
+    const s = Math.max(16, Math.round((L.cell * 0.52) / 16) * 16);
+    return { w: s, h: s };
+  }
+
+  /** Blickrichtung der Pixel-Figur: vom Feld a zum Feld b (ohne b: nach vorne) */
+  function setFace(el, a, b, L) {
+    let f = 'd';
+    if (b !== undefined) {
+      const p = cellOf(a, L.cols, L.rows);
+      const q = cellOf(b, L.cols, L.rows);
+      f = q.c > p.c ? 'r' : q.c < p.c ? 'l' : q.r > p.r ? 'd' : 'u';
+    }
+    el.classList.remove('face-d', 'face-u', 'face-l', 'face-r');
+    el.classList.add('face-' + f);
   }
 
   function syncPawns() {
@@ -1542,8 +1562,9 @@
     const relayout = ui.pawnKey !== key;
     if (ui.pawnKey && ui.pawnKey.split('|')[0] !== boardKey) ui.pawnPos = {};
     ui.pawnKey = key;
-    const size = Math.max(12, Math.round(L.cell * 0.38));
-    layer.style.setProperty('--pawn', size + 'px');
+    const size = pawnSize(L);
+    layer.style.setProperty('--pawn-w', size.w + 'px');
+    layer.style.setProperty('--pawn-h', size.h + 'px');
     for (const el of [...layer.children]) if (!v.order.includes(el.dataset.team)) el.remove();
     for (const id of v.order) {
       const team = teamOf(v, id);
@@ -1551,9 +1572,10 @@
       const fresh = !el;
       if (!el) {
         el = document.createElement('div');
-        el.className = `pawn pawn-${id}`;
+        el.className = `pawn pawn-${id} face-d`;
         el.dataset.team = id;
         el.title = team.name;
+        el.innerHTML = '<span class="pawn-shadow"></span><span class="pawn-body"></span>';
         layer.appendChild(el);
       }
       const isTurn = v.turn && v.turn.team === id && v.phase !== 'over';
@@ -1567,6 +1589,7 @@
       if (fresh || relayout || known === undefined) {
         const p = pawnXY(target, L, id);
         el.style.transform = `translate(${p.x}px, ${p.y}px)`;
+        el.style.zIndex = Math.round(p.y);
       } else if (known !== target) {
         if (el._anim) el._anim.cancel();
         animatePawn(el, known, target, L, id);
@@ -1575,34 +1598,37 @@
     }
   }
 
+  /** Zug-Animation: die Pixel-Figur läuft Feld für Feld, mit Lauf-Animation und in Laufrichtung gedreht */
   function animatePawn(el, from, to, L, id) {
     const dir = to > from ? 1 : -1;
     const steps = Math.abs(to - from);
+    const per = 420;
+    const delay = 350;
     const frames = [];
-    const hop = L.cell * 0.45;
     for (let k = 0; k <= steps; k++) {
       const p = pawnXY(from + dir * k, L, id);
-      if (k > 0) {
-        const q = pawnXY(from + dir * (k - 1), L, id);
-        frames.push({
-          transform: `translate(${(p.x + q.x) / 2}px, ${(p.y + q.y) / 2 - hop}px) scale(1.15)`,
-          offset: (k - 0.5) / steps,
-        });
-      }
-      frames.push({ transform: `translate(${p.x}px, ${p.y}px) scale(1)`, offset: k / steps });
+      frames.push({ transform: `translate(${p.x}px, ${p.y}px)`, offset: k / steps });
     }
-    const per = 330;
     const final = pawnXY(to, L, id);
-    const anim = el.animate(frames, { duration: per * steps, easing: 'linear', delay: 350, fill: 'backwards' });
+    const anim = el.animate(frames, { duration: per * steps, easing: 'linear', delay, fill: 'backwards' });
     el._anim = anim;
-    for (let k = 1; k <= steps; k++) setTimeout(() => el._anim === anim && Sound.hop(), 350 + per * (k - 0.3));
-    anim.onfinish = () => {
+    el.style.zIndex = 900;
+    const timers = [setTimeout(() => el.classList.add('walking'), delay)];
+    for (let k = 0; k < steps; k++) {
+      const a = from + dir * k;
+      timers.push(setTimeout(() => setFace(el, a, a + dir, L), delay + per * k));
+    }
+    for (let k = 1; k <= steps; k++) timers.push(setTimeout(() => el._anim === anim && Sound.hop(), delay + per * (k - 0.3)));
+    const cleanup = () => {
+      timers.forEach(clearTimeout);
+      el.classList.remove('walking');
+      setFace(el, to);
+      el.style.zIndex = Math.round(final.y);
       if (el._anim === anim) el._anim = null;
     };
+    anim.onfinish = cleanup;
+    anim.oncancel = cleanup;
     el.style.transform = `translate(${final.x}px, ${final.y}px)`;
-    anim.oncancel = () => {
-      if (el._anim === anim) el._anim = null;
-    };
   }
 
   /* ------------------------------------------------------------------ */
