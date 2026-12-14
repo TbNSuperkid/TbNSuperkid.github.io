@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser (schneller Start, übersteht kurze Funklöcher).
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'pointe-v2';
+const CACHE = 'pointe-v4';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/pointe/card.jpg',
   'css/style.css',
   'js/satzanfaenge/alltag.js',
   'js/satzanfaenge/popkultur.js',

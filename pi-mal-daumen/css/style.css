@@ -8,6 +8,11 @@
   --accent: #f5b14c;
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/pi-mal-daumen/card.jpg');
+}
+
 /* ---------- Spiel anlegen ---------- */
 
 .mode-hint {

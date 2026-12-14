@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser, damit „Ohne Handy“ auch ohne Internet läuft.
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'zweidumme-v4';
+const CACHE = 'zweidumme-v6';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/zwei-dumme/card.jpg',
   'css/style.css',
   'js/words/begriffe.js',
   'js/deck.js',

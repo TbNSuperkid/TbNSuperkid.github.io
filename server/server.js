@@ -20,7 +20,7 @@ const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 // Nur diese Pfade werden ausgeliefert (Server-Code, node_modules usw. bleiben privat).
 // Neues Spiel? Ordner hier bei PUBLIC_DIRS eintragen.
-const PUBLIC_FILES = new Set(['/index.html', '/hub.css', '/hub.js', '/manifest.webmanifest', '/sw.js', '/favicon.svg']);
+const PUBLIC_FILES = new Set(['/index.html', '/hub.css', '/hub.js', '/manifest.webmanifest', '/sw.js']);
 const PUBLIC_DIRS = ['/vendor/', '/shared/', '/assets/', '/icons/','/guess-the-word/', '/activity/', '/zwei-dumme/', '/pi-mal-daumen/', '/geheimsache/', '/imposter/', '/prost/', '/who-knows-more/', '/pferderennen/', '/farbgefuehl/', '/schlecht-erklaert/', '/nur-einer/', '/wavelength/', '/wortbombe/', '/skribbl/', '/fluesterpost/', '/stadt-land-fluss/', '/pointe/', '/echt-jetzt/', '/hit-story/', '/guess-the-song/', '/finish-the-lyrics/'];
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -30,6 +30,8 @@ const MIME = {
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.woff2': 'font/woff2',
   '.mp3': 'audio/mpeg',
 };

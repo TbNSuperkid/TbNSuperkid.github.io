@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser, damit „Ein Gerät“ ohne Internet läuft.
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'schlecht-erklaert-v2';
+const CACHE = 'schlecht-erklaert-v4';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/schlecht-erklaert/card.jpg',
   'css/style.css',
   'js/filme/animation.js',
   'js/filme/action.js',

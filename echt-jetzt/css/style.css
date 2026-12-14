@@ -10,6 +10,11 @@
   --second: var(--warn);
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/echt-jetzt/card.jpg');
+}
+
 /* ---------- Kleinteile ---------- */
 
 .hl {

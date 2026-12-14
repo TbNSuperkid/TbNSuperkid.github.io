@@ -2,13 +2,15 @@
  * Service Worker: speichert Pi mal Daumen im Browser, damit „Ohne Handy“ auch ohne Internet läuft.
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'pimaldaumen-v4';
+const CACHE = 'pimaldaumen-v6';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/pi-mal-daumen/card.jpg',
   'css/style.css',
   'js/fragen/erde.js',
   'js/fragen/geschichte.js',

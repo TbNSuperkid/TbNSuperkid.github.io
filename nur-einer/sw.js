@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser, damit „Ein Gerät“ ohne Internet läuft.
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'nur-einer-v2';
+const CACHE = 'nur-einer-v4';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/nur-einer/card.jpg',
   'css/style.css',
   'js/woerter.js',
   'js/words.js',

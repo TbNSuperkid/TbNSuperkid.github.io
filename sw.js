@@ -3,7 +3,7 @@
  * Jedes Spiel hat zusätzlich einen eigenen Service Worker in seinem Ordner
  * (z. B. guess-the-word/sw.js), der für seine Seiten zuständig ist.
  */
-const CACHE = 'hub-v3';
+const CACHE = 'hub-v5';
 const ASSETS = [
   './',
   'index.html',
@@ -11,9 +11,11 @@ const ASSETS = [
   'hub.css',
   'hub.js',
   'manifest.webmanifest',
-  'favicon.svg',
+  'icons/favicon.png',
+  'icons/icon-192.png',
   'icons/icon-180.png',
   'icons/icon-512.png',
+  'assets/cozy/lounge.jpg',
   'vendor/fonts/fredoka.woff2',
   'vendor/fonts/inter.woff2',
 ];

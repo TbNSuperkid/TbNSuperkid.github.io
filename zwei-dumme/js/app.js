@@ -426,9 +426,9 @@
     if (ui.countdown) {
       html += `<div class="countdown" aria-live="assertive"><span id="cd-${ui.countdown}">${ui.countdown === 'go' ? 'Jetzt!' : ui.countdown}</span></div>`;
     }
-    if (ui.flash) html += `<div class="flash team-${ui.flash.team}" id="flash-${ui.flash.id}" role="status">${esc(ui.flash.text)}</div>`;
+    if (ui.flash) html += `<div class="flash team-${ui.flash.team}" id="flash-${ui.flash.id}" role="status">${UI.escIcons(ui.flash.text)}</div>`;
     html += modalHtml();
-    if (ui.toast) html += `<div class="toast" role="status">${esc(ui.toast)}</div>`;
+    if (ui.toast) html += `<div class="toast" role="status">${UI.escIcons(ui.toast)}</div>`;
     window.morphdom(app, `<div id="app">${html}</div>`, {
       onBeforeElUpdated(fromEl) {
         if (fromEl === document.activeElement && (fromEl.tagName === 'INPUT' || fromEl.tagName === 'TEXTAREA')) return false;
@@ -445,7 +445,7 @@
   /* ---------- Bausteine ---------- */
 
   function logoHtml(small) {
-    return UI.logo('2 Dumme, 1 Gedanke', 'link', small);
+    return UI.logo('2 Dumme, 1 Gedanke', small);
   }
 
   function settingsHtml(s, scope, editable) {

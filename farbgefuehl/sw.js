@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser, damit „Ein Gerät“ ohne Internet läuft.
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'farbgefuehl-v2';
+const CACHE = 'farbgefuehl-v4';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/farbgefuehl/card.jpg',
   'css/style.css',
   'js/board.js',
   'js/cards.js',

@@ -12,6 +12,11 @@
   --violet: #8b5cf6;
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/prost/card.jpg');
+}
+
 .logo-small .logo-text {
   flex-wrap: nowrap;
   white-space: nowrap;

@@ -13,6 +13,11 @@
   --violet: #8b5cf6;
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/geheimsache/card.jpg');
+}
+
 /* ---------- Teamfarben ---------- */
 
 .team-rot {
@@ -956,7 +961,9 @@
   position: sticky;
   bottom: 0;
   padding: 10px 0 calc(6px + env(safe-area-inset-bottom));
-  background: var(--bg);
+  background: var(--bar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 .phone .awards {
   grid-template-columns: 1fr;

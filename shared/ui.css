@@ -26,6 +26,7 @@
 
   /* Flächen */
   --bg: #0e0c16;
+  --bar-bg: color-mix(in srgb, var(--bg) 78%, transparent); /* untere Leisten über dem Hintergrundbild */
   --surface: #16141f;
   --surface-2: #1b1926;
   --surface-3: #24222e;
@@ -102,6 +103,28 @@ body {
   -webkit-tap-highlight-color: transparent;
   font-feature-settings: 'cv11', 'ss01';
   overflow-x: hidden;
+}
+
+/* Hintergrundbild des Spiels: fest hinter der Seite, abgedunkelt, damit alles lesbar bleibt.
+   Das Bild setzt jedes Spiel in css/style.css:
+     body::before { background-image: url('../../assets/games/<spiel>/card.jpg'); }
+   Ohne Bild bleibt der Grund einfach dunkel. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  background: var(--bg) none 70% center / cover no-repeat;
+}
+/* Mitte (wo Text und Karten stehen) etwas dunkler als die Ränder, damit das Bild sichtbar bleibt */
+body::after {
+  background:
+    radial-gradient(ellipse 45% 60% at 50% 40%, color-mix(in srgb, var(--bg) 45%, transparent), transparent 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 60%, transparent), color-mix(in srgb, var(--bg) 82%, transparent));
 }
 
 button,
@@ -399,7 +422,9 @@ code {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  background: var(--bg);
+  background: var(--bar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--line);
   z-index: 5;
 }
@@ -438,20 +463,15 @@ code {
   font-size: clamp(2.2rem, 7vw, 3.6rem);
   line-height: 1;
 }
+/* Spiel-Icon (3D-Bild, freigestellt) */
 .logo-mark {
-  width: 1.15em;
-  height: 1.15em;
-  border-radius: 0.26em;
-  background: var(--accent-tint);
-  color: var(--accent);
-  display: inline-grid;
-  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin: -0.15em 0;
+  object-fit: contain;
   flex: none;
-}
-.logo-mark .ico {
-  width: 0.62em;
-  height: 0.62em;
-  vertical-align: 0;
+  filter: drop-shadow(0 0.06em 0.12em rgba(0, 0, 0, 0.5));
+  user-select: none;
 }
 .logo-small {
   font-size: 1rem;
@@ -461,13 +481,9 @@ code {
   white-space: nowrap;
 }
 .logo-small .logo-mark {
-  width: 2em;
-  height: 2em;
-  border-radius: var(--radius-s);
-}
-.logo-small .logo-mark .ico {
-  width: 1.15em;
-  height: 1.15em;
+  width: 2.25em;
+  height: 2.25em;
+  margin: -0.25em 0;
 }
 
 /* ---------- Startseite eines Spiels ---------- */
@@ -1963,7 +1979,9 @@ button.pill:hover {
   bottom: 0;
   z-index: 5;
   padding: 16px 0 calc(16px + env(safe-area-inset-bottom));
-  background: var(--bg);
+  background: var(--bar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--line);
   text-align: center;
 }

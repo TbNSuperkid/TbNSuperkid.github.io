@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser, damit Wortbombe ohne Internet läuft.
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'wortbombe-v2';
+const CACHE = 'wortbombe-v4';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/wortbombe/card.jpg',
   'css/style.css',
   'js/inhalte/silben.js',
   'js/inhalte/anfang-ende.js',

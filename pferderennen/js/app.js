@@ -39,6 +39,7 @@
     },
   };
   const SPEED_LABEL = { slow: 'Langsam', normal: 'Normal', fast: 'Schnell', tap: 'Tippen' };
+  const SPEED_ICON = { slow: 'hourglass', normal: 'play', fast: 'zap', tap: 'pointer' };
   const SPEED_TEXT = {
     slow: 'Alle 2,5 Sekunden eine Karte',
     normal: 'Alle 1,5 Sekunden eine Karte',
@@ -514,7 +515,7 @@
     }
     if (ui.countdown != null) html += countdownHtml();
     html += modalHtml();
-    if (ui.toast) html += `<div class="toast" role="status">${esc(ui.toast)}</div>`;
+    if (ui.toast) html += `<div class="toast" role="status">${UI.escIcons(ui.toast)}</div>`;
     window.morphdom(app, `<div id="app">${html}</div>`, {
       onBeforeElUpdated(fromEl) {
         if (fromEl === document.activeElement && (fromEl.tagName === 'INPUT' || fromEl.tagName === 'TEXTAREA' || fromEl.tagName === 'SELECT')) return false;
@@ -533,7 +534,7 @@
   /* ---------- Bausteine ---------- */
 
   function logoHtml(small) {
-    return UI.logo('Pferderennen', 'flag', small);
+    return UI.logo('Pferderennen', small);
   }
 
   /** Spielkarte; ohne Karte = verdeckt */
@@ -1098,7 +1099,7 @@
     } else {
       const speeds = SPEEDS.map(
         (s) =>
-          `<button class="seg-btn ${v.settings.speed === s ? 'on' : ''}" data-act="set" data-key="speed" data-value="${s}" data-scope="live" aria-pressed="${v.settings.speed === s}" title="${esc(SPEED_TEXT[s])}" aria-label="${esc(SPEED_LABEL[s].slice(SPEED_LABEL[s].indexOf(' ') + 1))}"><span class="sp-icon">${SPEED_LABEL[s].split(' ')[0]}</span><span class="sp-text"> ${SPEED_LABEL[s].split(' ')[1]}</span></button>`
+          `<button class="seg-btn ${v.settings.speed === s ? 'on' : ''}" data-act="set" data-key="speed" data-value="${s}" data-scope="live" aria-pressed="${v.settings.speed === s}" title="${esc(SPEED_TEXT[s])}" aria-label="${esc(SPEED_LABEL[s])}"><span class="sp-icon">${I(SPEED_ICON[s])}</span><span class="sp-text"> ${SPEED_LABEL[s]}</span></button>`
       ).join('');
       const main = tap
         ? `<button class="btn btn-primary btn-big" data-act="draw">${I('star')} Nächste Karte</button>`

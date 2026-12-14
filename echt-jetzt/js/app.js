@@ -573,9 +573,9 @@
       default:
         html = homeHtml();
     }
-    if (ui.flash) html += `<div class="flash ${ui.flash.big ? 'flash-big' : ''}" style="${tc(ui.flash.color)}" id="flash-${ui.flash.id}" role="status">${esc(ui.flash.text)}</div>`;
+    if (ui.flash) html += `<div class="flash ${ui.flash.big ? 'flash-big' : ''}" style="${tc(ui.flash.color)}" id="flash-${ui.flash.id}" role="status">${UI.escIcons(ui.flash.text)}</div>`;
     html += modalHtml();
-    if (ui.toast) html += `<div class="toast" role="status">${esc(ui.toast)}</div>`;
+    if (ui.toast) html += `<div class="toast" role="status">${UI.escIcons(ui.toast)}</div>`;
     window.morphdom(app, `<div id="app">${html}</div>`, {
       onBeforeElUpdated(fromEl, toEl) {
         if (fromEl === document.activeElement && (fromEl.tagName === 'INPUT' || fromEl.tagName === 'TEXTAREA')) {
@@ -600,7 +600,7 @@
   /* ---------- Bausteine ---------- */
 
   function logoHtml(small) {
-    return UI.logo('Echt jetzt?', 'help', small);
+    return UI.logo('Echt jetzt?', small);
   }
 
   function settingsHtml(s, scope) {

@@ -1,14 +1,59 @@
 /* ==========================================================================
-   MiniGames – Spieleauswahl
-   Farben, Schrift (Inter) und Grundstil kommen aus shared/ui.css.
+   MiniGames – Spieleauswahl im „Cozy Arcade“-Look
+   Grundstil und Inter kommen aus shared/ui.css; hier: warme Farben,
+   Hintergrundbild (assets/cozy/lounge.jpg), Fredoka für Überschriften.
    ========================================================================== */
 
-/* Fredoka nur für das MiniGames-Logo */
+/* Fredoka für Logo und Überschriften */
 @font-face {
   font-family: 'Fredoka';
   src: url('vendor/fonts/fredoka.woff2') format('woff2');
   font-weight: 300 700;
   font-display: swap;
+}
+
+/* Warme Farbwelt – überschreibt die Werte aus shared/ui.css nur auf dieser Seite */
+:root {
+  --bg: #140d0a;
+  --surface: rgba(30, 20, 15, 0.82);
+  --surface-2: rgba(44, 29, 21, 0.88);
+  --glass: rgba(24, 16, 12, 0.62);
+  --line: rgba(255, 222, 196, 0.1);
+  --line-strong: rgba(255, 222, 196, 0.18);
+  --text: #fbf3ec;
+  --muted: #d3c3b6;
+  --subtle: #ad9b8e;
+  --card-bg: #1d140f;
+  --orange: #f5953a;
+  --orange-hover: #ffa953;
+  --on-orange: #1d1009;
+  --font-head: 'Fredoka', var(--font);
+}
+
+body {
+  background: var(--bg);
+}
+/* Keine sichtbare Scrollleiste – scrollen geht weiter mit Mausrad, Touchpad, Touch und Tastatur */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+/* Hintergrundbild fest hinter der Seite; oben sichtbar, nach unten dunkler, damit Karten lesbar bleiben */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 35%, transparent 30%, rgba(10, 6, 4, 0.55) 100%),
+    linear-gradient(180deg, rgba(20, 13, 10, 0.25) 0%, rgba(20, 13, 10, 0.55) 40%, rgba(20, 13, 10, 0.86) 75%, var(--bg) 100%),
+    url('assets/cozy/lounge.jpg') center 30% / cover no-repeat var(--bg);
+}
+/* Die Abdunkelung der Spiele (shared/ui.css) braucht es hier nicht – sie steckt schon oben im Bild */
+body::after {
+  content: none;
 }
 
 .sprite {
@@ -26,24 +71,27 @@
   stroke-linejoin: round;
 }
 
-/* ---------- Kopfleiste ---------- */
+/* ---------- Kopfleiste (schwebende Glasleiste) ---------- */
 
 .hub-bar {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
+  padding: max(12px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
 }
 .hub-bar-in {
-  max-width: 1280px;
+  max-width: 1232px;
   margin: 0 auto;
-  min-height: 64px;
-  padding: max(8px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 8px max(24px, env(safe-area-inset-left));
+  min-height: 60px;
+  padding: 8px 12px 8px 18px;
   display: flex;
   align-items: center;
   gap: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
 }
 .brand {
   display: flex;
@@ -51,7 +99,7 @@
   gap: 10px;
   text-decoration: none;
   color: var(--text);
-  font-family: 'Fredoka', var(--font);
+  font-family: var(--font-head);
   font-weight: 600;
   font-size: 1.375rem;
   letter-spacing: 0;
@@ -59,8 +107,10 @@
 }
 .brand img {
   display: block;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
+  margin: -4px 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
 }
 .search {
   margin-left: auto;
@@ -73,7 +123,7 @@
 }
 .search .ico {
   position: absolute;
-  left: 12px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
   width: 18px;
@@ -83,11 +133,11 @@
 }
 .search input {
   width: 100%;
-  height: 40px;
-  padding: 0 12px 0 38px;
-  border-radius: var(--radius-s);
+  height: 42px;
+  padding: 0 14px 0 40px;
+  border-radius: 999px;
   border: 1px solid var(--line-strong);
-  background: var(--surface);
+  background: rgba(10, 6, 4, 0.45);
   font-size: 0.9375rem;
   outline: none;
   transition:
@@ -98,8 +148,8 @@
   color: var(--subtle);
 }
 .search input:focus {
-  border-color: var(--muted);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(245, 149, 58, 0.22);
 }
 
 /* ---------- Seite ---------- */
@@ -107,27 +157,39 @@
 .hub {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 48px max(24px, env(safe-area-inset-right)) max(80px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  padding: 56px max(24px, env(safe-area-inset-right)) max(80px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
 }
 .intro h1 {
   margin: 0;
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-  letter-spacing: -0.025em;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+.intro .hl {
+  color: var(--orange);
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.14em;
+  text-decoration-color: color-mix(in srgb, var(--orange) 55%, transparent);
 }
 .intro p {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   color: var(--muted);
   font-size: 1.0625rem;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* ---------- Filter ---------- */
+/* ---------- Filter (Pillen) ---------- */
 
 .filters {
   margin-top: 28px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 .filters[hidden] {
   display: none;
@@ -135,12 +197,14 @@
 .filter {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: var(--radius-s);
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
   border: 1px solid var(--line-strong);
-  background: var(--surface);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--text);
   font-weight: 500;
   font-size: 0.875rem;
@@ -153,6 +217,11 @@
 }
 .filter:hover {
   background: var(--surface-2);
+  border-color: color-mix(in srgb, var(--orange) 45%, transparent);
+}
+.filter:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
 }
 .filter .ico {
   width: 16px;
@@ -160,18 +229,22 @@
 }
 .filter[aria-pressed='true'],
 .filter.is-active {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--on-orange);
+}
+.filter[aria-pressed='true']:hover,
+.filter.is-active:hover {
+  background: var(--orange-hover);
 }
 .filter-select:focus-within {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--orange);
   outline-offset: 2px;
 }
 .filter-select select {
   appearance: none;
   -webkit-appearance: none;
-  min-height: 34px;
+  min-height: 38px;
   padding: 0 1.3em 0 0;
   border: 0;
   outline: none;
@@ -179,16 +252,19 @@
   font: inherit;
   cursor: pointer;
   background: transparent
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a89282' stroke-width='1.6'/%3E%3C/svg%3E")
     no-repeat right center / 0.7em;
 }
+.filter.is-active select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231d1009' stroke-width='1.6'/%3E%3C/svg%3E");
+}
 .filter-select select option {
-  background: var(--surface);
+  background: #22160f;
   color: var(--text);
 }
 .filter-status {
   margin: 0 0 0 auto;
-  color: var(--subtle);
+  color: var(--muted);
   font-size: 0.875rem;
 }
 
@@ -202,47 +278,93 @@
 }
 .cat-head {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 14px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
 }
 .cat-head h2 {
   margin: 0;
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: 0;
+}
+/* Orangefarbener Balken vor der Kategorie */
+.cat-head h2::before {
+  content: '';
+  width: 5px;
+  height: 1.05em;
+  border-radius: 3px;
+  background: var(--orange);
 }
 .cat-count {
   color: var(--subtle);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
 }
 .games {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
 }
 .game {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-height: 164px;
-  padding: 20px;
-  border-radius: var(--radius-l);
-  background: var(--surface);
+  min-height: 176px;
+  padding: 20px 20px 18px;
+  border-radius: 18px;
+  /* Warmer Grund, links oben ein Hauch der Spielfarbe */
+  background:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--c) 22%, transparent), transparent 55%),
+    linear-gradient(160deg, rgba(46, 30, 22, 0.9), rgba(24, 16, 12, 0.92));
   border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
   color: var(--text);
   text-decoration: none;
   transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+/* Pfeil-Knopf unten rechts */
+.game::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 236, 220, 0.1)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbf3ec' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")
+    no-repeat center / 16px;
+  transition: background-color 0.2s ease;
 }
 .game:hover {
-  background: var(--surface-2);
-  border-color: var(--line-strong);
+  border-color: color-mix(in srgb, var(--c) 50%, transparent);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.38),
+    0 0 28px color-mix(in srgb, var(--c) 16%, transparent);
+}
+.game:hover::after {
+  background-color: var(--orange);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1009' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game:hover {
+    transform: translateY(-3px);
+  }
 }
 .game:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 2px;
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
 }
 .game[hidden] {
   display: none;
@@ -250,34 +372,37 @@
 .game-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 .game-icon {
-  width: 40px;
-  height: 40px;
+  width: 52px;
+  height: 52px;
   flex: none;
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--c) 14%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--c) 18%, rgba(10, 6, 4, 0.35));
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
   color: var(--c);
   display: grid;
   place-items: center;
 }
 .game-icon .ico {
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
 }
 .game h3 {
   margin: 0;
-  font-size: 1.0625rem;
-  letter-spacing: -0.01em;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0;
 }
 .badge {
-  margin-left: auto;
-  padding: 1px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--line-strong);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--on-orange);
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
 }
 .game p {
@@ -288,7 +413,7 @@
 }
 .tags {
   margin: auto 0 0;
-  padding: 0;
+  padding: 0 44px 0 0;
   list-style: none;
   display: flex;
   flex-wrap: wrap;
@@ -306,6 +431,48 @@
   height: 14px;
 }
 
+/* Karten mit Bild (style="… --img: url(…)"): Bild als Kopf, Titel links auf der dunklen Bildseite,
+   unten weicher Übergang in die Karte. Das Linien-Icon entfällt, das Bild ersetzt es. */
+.game[style*='--img'] {
+  padding: 0 0 18px;
+  background: var(--card-bg);
+}
+.game[style*='--img'] .game-head {
+  aspect-ratio: 2 / 1;
+  align-items: flex-end;
+  padding: 16px 20px 4px;
+  background:
+    linear-gradient(180deg, transparent 45%, var(--card-bg) 100%),
+    linear-gradient(90deg, rgba(16, 10, 7, 0.72) 0%, rgba(16, 10, 7, 0.25) 42%, transparent 62%),
+    var(--img) center 65% / cover no-repeat;
+}
+.game[style*='--img'] .game-icon {
+  display: none;
+}
+.game[style*='--img'] h3 {
+  font-size: 1.375rem;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+}
+/* Spiel-Icon (style="… --icon: url(…)"): 3D-Motiv statt Linien-Icon, frei stehend links vom Titel */
+.game[style*='--icon'] .game-icon {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 0;
+  background: var(--icon) center / contain no-repeat;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+}
+.game[style*='--icon'] .game-icon .ico {
+  display: none;
+}
+.game[style*='--img'] p {
+  margin: 0 20px;
+}
+.game[style*='--img'] .tags {
+  margin: auto 20px 0;
+}
+
 .empty {
   text-align: center;
   padding: 64px 0;
@@ -318,15 +485,33 @@
   margin: 0 0 16px;
 }
 
-/* ---------- Handy: kompakte Liste ---------- */
+/* ---------- Handy: kompakte Karten ---------- */
 
 @media (max-width: 640px) {
+  .hub-bar {
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  }
   .hub-bar-in {
-    padding-left: max(16px, env(safe-area-inset-left));
-    padding-right: max(16px, env(safe-area-inset-right));
+    min-height: 54px;
+    padding: 6px 8px 6px 14px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+  .brand {
+    font-size: 1.25rem;
+  }
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+  .search input {
+    height: 40px;
+  }
+  body::before {
+    background-position: center, center, 58% 30%;
   }
   .hub {
-    padding: 24px max(16px, env(safe-area-inset-right)) max(64px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    padding: 32px max(16px, env(safe-area-inset-right)) max(64px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
   .intro p {
     font-size: 1rem;
@@ -343,13 +528,13 @@
   }
   .filter {
     min-width: 0;
-    min-height: 40px;
-    padding: 0 8px;
+    min-height: 42px;
+    padding: 0 10px;
     justify-content: center;
     font-size: 0.8125rem;
   }
   .filter-select {
-    padding-left: 10px;
+    padding-left: 12px;
   }
   .filter-select select {
     flex: 1;
@@ -364,38 +549,51 @@
     margin-top: 32px;
   }
   .cat-head {
-    margin-bottom: 4px;
+    margin-bottom: 10px;
   }
   .cat-head h2 {
-    font-size: 1rem;
-    color: var(--muted);
+    font-size: 1.25rem;
+    gap: 10px;
   }
   .games {
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 10px;
   }
   .game {
-    gap: 4px;
+    gap: 6px;
     min-height: 0;
-    padding: 14px 0;
-    background: none;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
+    padding: 14px 14px 14px;
+    border-radius: 16px;
   }
-  .game:hover {
-    background: none;
+  /* Pfeil neben den Titel statt unten, damit die Tags die volle Breite haben */
+  .game::after {
+    top: 21px;
+    right: 12px;
+    bottom: auto;
+    width: 30px;
+    height: 30px;
+    background-size: 14px;
   }
-  .game:active {
-    background: var(--surface);
-  }
-  /* Text und Tags rücken unter den Titel (Icon 40 px + Abstand 14 px) */
+  /* Text und Tags rücken unter den Titel (Icon 44 px + Abstand 12 px) */
   .game-head {
-    gap: 14px;
+    gap: 12px;
+    padding-right: 36px;
+  }
+  .game-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .game-icon .ico {
+    width: 22px;
+    height: 22px;
+  }
+  .game h3 {
+    font-size: 1.125rem;
   }
   .game p,
   .tags {
-    padding-left: 54px;
+    padding-left: 56px;
   }
   /* Beschreibung nur optisch kürzen – Screenreader lesen den ganzen Text */
   .game p {
@@ -407,7 +605,36 @@
   }
   .tags {
     margin-top: 4px;
+    padding-right: 0;
     gap: 4px 14px;
     font-size: 0.75rem;
+  }
+  /* Karten mit Bild: flacherer Bildkopf, Pfeil oben rechts auf dem Bild, Text über die volle Breite */
+  .game[style*='--img'] {
+    padding: 0 0 14px;
+  }
+  .game[style*='--img']::after {
+    top: 12px;
+  }
+  .game[style*='--img'] .game-head {
+    aspect-ratio: 2.4 / 1;
+    padding: 12px 14px 2px;
+  }
+  .game[style*='--img'] h3 {
+    font-size: 1.1875rem;
+  }
+  .game[style*='--icon'] .game-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .game[style*='--img'] p,
+  .game[style*='--img'] .tags {
+    padding-left: 0;
+  }
+  .game[style*='--img'] p {
+    margin: 0 14px;
+  }
+  .game[style*='--img'] .tags {
+    margin: 4px 14px 0;
   }
 }

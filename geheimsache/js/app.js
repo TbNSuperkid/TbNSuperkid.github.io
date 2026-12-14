@@ -463,10 +463,10 @@
       default:
         html = homeHtml();
     }
-    if (ui.flash) html += `<div class="flash flash-${ui.flash.team} team-${ui.flash.team}" id="flash-${ui.flash.id}" role="status">${esc(ui.flash.text)}</div>`;
+    if (ui.flash) html += `<div class="flash flash-${ui.flash.team} team-${ui.flash.team}" id="flash-${ui.flash.id}" role="status">${UI.escIcons(ui.flash.text)}</div>`;
     if (ui.drinkPop) html += drinkPopHtml();
     html += modalHtml();
-    if (ui.toast) html += `<div class="toast" role="status">${esc(ui.toast)}</div>`;
+    if (ui.toast) html += `<div class="toast" role="status">${UI.escIcons(ui.toast)}</div>`;
     window.morphdom(app, `<div id="app">${html}</div>`, {
       onBeforeElUpdated(fromEl) {
         if (fromEl === document.activeElement && (fromEl.tagName === 'INPUT' || fromEl.tagName === 'TEXTAREA')) return false;
@@ -483,7 +483,7 @@
   /* ---------- Bausteine ---------- */
 
   function logoHtml(small) {
-    return UI.logo('Geheimsache', 'lock', small);
+    return UI.logo('Geheimsache', small);
   }
 
   function matchLabel(m) {

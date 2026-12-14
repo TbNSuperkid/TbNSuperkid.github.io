@@ -11,6 +11,11 @@
   --teal: var(--accent);
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/guess-the-song/card.jpg');
+}
+
 .game .stage-main {
   max-width: 1120px;
 }
@@ -298,14 +303,6 @@
 }
 .eq.dance .b5 {
   animation-delay: -0.45s;
-}
-.home-eq {
-  width: min(40vw, 160px);
-  margin: 0 auto 14px;
-}
-.join-hero .eq {
-  width: 96px;
-  margin: 0 auto 8px;
 }
 .phone-center .eq {
   width: 110px;

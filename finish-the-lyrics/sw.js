@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser, damit Finish the lyrics ohne Internet startet (Ansingen geht auch offline)
  * (die Ausschnitte selbst brauchen Internet). Handys verbinden sich über shared/net.js. Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'finishlyrics-v2';
+const CACHE = 'finishlyrics-v4';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/finish-the-lyrics/card.jpg',
   'css/style.css',
   'js/stops.js',
   'js/engine.js',

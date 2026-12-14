@@ -176,7 +176,7 @@
   /* ------------------------------------------------------------------ */
 
   function logoHtml(small) {
-    return UI.logo('Wortbombe', 'bomb', small);
+    return UI.logo('Wortbombe', small);
   }
 
   /** Aufgabe als { prompt, big, hint, long } */
@@ -298,7 +298,6 @@
         ${muteBtn()}
       </div>
       <div class="home-hero">
-        <div class="home-bomb">${bombSvg(false)}</div>
         ${logoHtml()}
         <p class="tagline">Ein Wort sagen, antippen, weitergeben –<br>bevor es <b>BUMM</b> macht.</p>
       </div>
@@ -586,7 +585,7 @@ ${UI.menu([...UI.menuBasics(Sound.muted), UI.menuItem('quit', 'logout', 'Spiel b
       html = phase === 'burning' ? burningHtml() : phase === 'boom' ? boomHtml() : phase === 'end' ? endHtml() : readyHtml();
     } else html = homeHtml();
     html += modalHtml();
-    if (ui.toast) html += `<div class="toast" role="status">${esc(ui.toast)}</div>`;
+    if (ui.toast) html += `<div class="toast" role="status">${UI.escIcons(ui.toast)}</div>`;
     window.morphdom(app, `<div id="app">${html}</div>`, {
       onBeforeElUpdated(fromEl, toEl) {
         // Bombe der laufenden Runde: Zündschnur und Funke bewegt burnFrame()

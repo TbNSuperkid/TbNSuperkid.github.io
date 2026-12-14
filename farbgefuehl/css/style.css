@@ -9,6 +9,11 @@
   --red-ink: #d62839;
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/farbgefuehl/card.jpg');
+}
+
 .logo-small .logo-text {
   flex-wrap: nowrap;
   white-space: nowrap;

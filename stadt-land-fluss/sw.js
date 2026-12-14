@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser, damit „Ein Gerät“ ohne Internet läuft.
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'stadt-land-fluss-v2';
+const CACHE = 'stadt-land-fluss-v4';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/stadt-land-fluss/card.jpg',
   'css/style.css',
   'js/listen/staedte.js',
   'js/listen/laender.js',

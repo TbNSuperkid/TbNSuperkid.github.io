@@ -24,6 +24,19 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   }
 
+  /** Wie esc(), lässt aber Icons aus shared/icons.js stehen – für Toasts und Einblendungen mit `${I('…')} Text` */
+  let iconSvgs = null;
+  function escIcons(s) {
+    const out = esc(s);
+    if (out.indexOf('&lt;svg') < 0) return out;
+    if (!iconSvgs) {
+      iconSvgs = new Map();
+      for (const name of root.GameIcons.names) iconSvgs.set(esc(I(name)), I(name));
+    }
+    // nur Icons, die genau so aus I(name) kommen – alles andere (z. B. aus Namen) bleibt escaped
+    return out.replace(/&lt;svg [\s\S]*?&lt;\/svg&gt;/g, (m) => iconSvgs.get(m) || m);
+  }
+
   function plural(n, one, many) {
     return n === 1 ? one : many;
   }
@@ -55,10 +68,10 @@
 
   /* ---------- Kopf & Navigation ---------- */
 
-  /** Logo eines Spiels: Icon-Kachel in Akzentfarbe + Name */
-  function logo(name, icon, small) {
+  /** Logo eines Spiels: sein 3D-Icon (icon-192.png im Spielordner, erzeugt von scripts/spiel-bilder.ps1) + Name */
+  function logo(name, small) {
     return `<div class="logo ${small ? 'logo-small' : ''}" aria-label="${esc(name)}">
-      <span class="logo-mark">${I(icon)}</span>
+      <img class="logo-mark" src="icon-192.png" alt="" draggable="false" />
       <span class="logo-text">${esc(name)}</span>
     </div>`;
   }
@@ -383,6 +396,7 @@
     EMOJI,
     icon,
     esc,
+    escIcons,
     plural,
     teamStyle,
     session,

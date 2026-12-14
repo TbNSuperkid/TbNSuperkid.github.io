@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser, damit „Nur Chef-Handys“ und die Schlüsselkarte ohne Internet laufen.
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'geheimsache-v3';
+const CACHE = 'geheimsache-v5';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/geheimsache/card.jpg',
   'css/style.css',
   'js/words/woerter.js',
   'js/words/adult.js',

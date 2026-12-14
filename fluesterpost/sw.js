@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser (schneller Start, kurze Funklöcher).
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'fluesterpost-v2';
+const CACHE = 'fluesterpost-v4';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/fluesterpost/card.jpg',
   'css/style.css',
   'js/saetze.js',
   'js/chain.js',

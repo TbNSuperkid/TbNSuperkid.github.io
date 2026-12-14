@@ -11,6 +11,11 @@
   --teal: var(--accent);
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/finish-the-lyrics/card.jpg');
+}
+
 .game .stage-main {
   max-width: 1120px;
 }
@@ -981,14 +986,6 @@
 }
 .mic.dance .mic-notes .n2 {
   animation: noteUp 1.6s ease-in-out -0.8s infinite;
-}
-.home-mic {
-  width: min(40vw, 160px);
-  margin: 0 auto 14px;
-}
-.join-hero .mic {
-  width: 96px;
-  margin: 0 auto 8px;
 }
 .phone-center .mic {
   width: 110px;

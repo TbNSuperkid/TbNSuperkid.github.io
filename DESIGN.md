@@ -10,6 +10,87 @@ dort gibt. `tests/design-check.js` prüft das für jedes Spiel.
 Die freigegebenen Entwürfe liegen als Mockup-Canvas unter https://claude.ai/artifact/AtuX9Vt6vE1fdeKABHVZRY
 (privat – nur für Tobias sichtbar, solange er ihn nicht teilt).
 
+### „Cozy Arcade“ (Branch `design-drei`, in Arbeit)
+
+Die **Spieleauswahl** bekommt einen warmen, gemütlichen Look (Vorbild: Entwurf „2. Cozy Arcade“). Die Spiele selbst
+sind noch unverändert. Alles steckt in `hub.css`; dort überschreibt ein eigener `:root`-Block die Farben aus
+`shared/ui.css` nur für diese Seite. Bewusste Abweichungen von den Grundsätzen unten:
+
+- **Hintergrundbild** `assets/cozy/lounge.jpg` (Pixel-Lounge bei Nacht, 1672 × 941, JPEG) fest hinter der Seite
+  (`body::before`), nach unten abgedunkelt, damit die Karten lesbar bleiben.
+- **Farben:** Grund `#140d0a`, Text `#fbf3ec`, Nebentext `#d3c3b6` / `#ad9b8e`, Akzent **Orange `#f5953a`** für
+  „heute?“, aktive Filter, Kategorie-Balken, „Neu“ und den Pfeil beim Überfahren. Die Spielfarbe (`--c`) bleibt am
+  Icon und als leichter Schimmer oben links in der Karte.
+- **Fredoka** für Logo, Überschrift, Kategorien und Spieltitel; Inter für den Rest.
+- **Glas & Tiefe:** Kopfleiste und Filter halbdurchsichtig mit Unschärfe, Karten mit weichem Schatten und leichtem
+  Verlauf, beim Überfahren heben sie sich an (nur ohne „Bewegung reduzieren“).
+- **Pfeil-Knopf** an jeder Karte (CSS `::after`, kein HTML) – Desktop unten rechts, Handy neben dem Titel.
+- Pillen statt eckiger Filter, Suche rund. `theme-color` `#140d0a`, Service Worker `hub-v4`.
+
+- **Kartenbilder:** Jedes Spiel hat eine Illustration (Lounge-Ecke mit Spielmotiv, 16 : 9, Motiv rechts) unter
+  `assets/games/<ordner>/card.jpg`; die Prompts stehen in `assets/games/prompts.json`. Die Seite lädt die
+  verkleinerte Fassung `card-960.jpg` (960 × 540, zusammen ca. 1,1 MB statt 4 MB), erzeugt mit
+  `powershell -File scripts/spiel-bilder.ps1` – nach jedem neuen oder geänderten Bild erneut ausführen.
+  Eingebunden an der Karte: `style="--c: #…; --img: url(…/card-960.jpg); --icon: url(…/icon-128.png)"`. Das Bild
+  bildet den Kopf der Karte (Desktop 2 : 1, Handy 2,4 : 1), Icon und Titel stehen links auf der dunklen Bildseite,
+  unten blendet es in die Karte über. Eine Karte ohne `--img` / `--icon` zeigt weiter das Linien-Icon.
+  `tests/hub.test.js` prüft, dass jede Karte Bild und Icon hat und die Dateien existieren.
+- **Spiel-Icons:** freigestellte 3D-Motive (Schallplatte, Kopfhörer, Mikrofon …) als `assets/games/<ordner>/icon.png`
+  (512 × 512, transparent). `scripts/spiel-bilder.ps1` schneidet sie auf das Motiv zu und erzeugt
+  - `<ordner>/favicon.png` (64 × 64) – **Tab-Icon** des Spiels (`<link rel="icon" href="favicon.png" …>`),
+  - `<ordner>/icon-192.png` – App-Icon im Manifest (beide auch im Service Worker des Spiels),
+  - `assets/games/<ordner>/icon-128.png` – Icon auf der Karte (zusammen ca. 570 KB).
+
+  Die alten `favicon.svg` der Spiele sind entfernt. `tests/design-check.js` prüft für jedes Spiel Tab-Icon,
+  Manifest und Service Worker.
+- **Logo (Joystick):** `assets/brand/joystick.png` (aus ComfyUI, mit `scripts/freistellen.ps1` vom dunklen Grund
+  freigestellt). `scripts/spiel-bilder.ps1` erzeugt daraus `icons/favicon.png` (Tab der Spieleauswahl),
+  `icons/icon-192.png` (Kopfleiste neben „MiniGames“ und Manifest), `icons/icon-180.png` (Apple, dunkler Grund) und
+  `icons/icon-512.png` (Android „maskable“, Motiv in der Mitte). Das alte `favicon.svg` (bunter Würfel) ist entfernt.
+- **Hintergrund in den Spielen:** Jedes Spiel zeigt sein Kartenbild (`assets/games/<ordner>/card.jpg`, 1920 × 1080)
+  als festen Seitenhintergrund. `shared/ui.css` legt dafür `body::before` (Bild, `cover`, Position 70 % – am Handy
+  bleibt so das Motiv rechts im Bild) und `body::after` (Abdunkelung, in der Mitte stärker, damit Text lesbar bleibt)
+  an; das Spiel setzt in `css/style.css` nur `body::before { background-image: url('../../assets/games/<ordner>/card.jpg'); }`.
+  Das Bild steht im Service Worker des Spiels. Untere Leisten (`.sticky-start`, `.setup-go` und die eigenen Leisten
+  in Flüsterpost, Geheimsache, Pferderennen) sind halbdurchsichtig mit Unschärfe (`--bar-bg`) statt einfarbig.
+  Die Spieleauswahl schaltet `body::after` ab, sie hat ihre eigene Abdunkelung. `tests/design-check.js` prüft
+  Bild, `style.css` und Service Worker.
+- **Spiel-Icon im Spiel:** `UI.logo(name, small)` zeigt statt der Linien-Icon-Kachel das 3D-Icon des Spiels
+  (`<img class="logo-mark" src="icon-192.png">`, relativ zur Spielseite) – auf der Startseite des Spiels, in der
+  Kopfleiste der Bühne, beim Beitreten und am Handy. Der frühere zweite Parameter (Name des Linien-Icons) entfällt.
+  Die großen animierten Grafiken über dem Logo (Mikrofon in Finish the lyrics, Equalizer in Guess the song,
+  Schallplatte in Hit story, Bombe in Wortbombe) sind auf Startseite und Beitreten-Seite entfernt, weil das Icon
+  dasselbe Motiv zeigt; im Spiel selbst laufen sie weiter (Musik läuft, Bombe tickt).
+
+- **Wavelength-Skala (Neon / Synthwave, 25.11.2026):** Rahmen (Chrom + Orange-Pink-Röhre), Abdeckung
+  (Synthwave-Sonne), Zeiger, Knopf und die Form des Teamfarben-Scheins sind Bilder unter
+  `wavelength/img/skala-*.webp` (8 px pro viewBox-Einheit, scharf bis 4K; zusammen ca. 910 KB, im Service Worker
+  `wavelength-v7`). Erzeugt mit dem lokalen ComfyUI (Krea 2 Turbo, img2img aus exakt gezeichneten Vorlagen, damit Rand
+  und Drehpunkt passen), danach mit dem Hochskalierer 4x-UltraSharp (`models/upscale_models`, Lizenz CC BY-NC-SA –
+  nur nicht-kommerziell) vergrößert und auf 8 px pro Einheit heruntergerechnet.
+  `wavelength/js/dial.js` legt sie in die SVG-Skala (viewBox 400 × 214, Mitte 200 / 200, R 176). Die Punktefelder
+  (2 · 3 · 4 · 3 · 2) liegen jede Runde woanders und bleiben deshalb Code – mit Verlauf, heller Kante und Schein,
+  Farben `--wl-b2/3/4` (Gelb `#ffd319`, Orange `#ff901f`, Pink `#ff2975`). Die Teamfarbe zeigt ein weicher Schein ums
+  Gehäuse (`.wl-glow`, `--team`). Vorlagen, Prompts und Skripte: `Claude outputs/wavelength-skala/work/`
+  (`guides*.py` → `jobs_*.json` / `build_wf.py` → `wf_esr.json` → `esr_prepare.py` → `export_hr.py esr_`, `export_glow.py`).
+
+- **Hit story – Karten als Single-Cover (25.11.2026):** Jede Karte im Zeitstrahl ist eine Plattenhülle mit Motiv
+  ihres Jahrzehnts, nur CSS (`hit-story/css/style.css`, Abschnitte „Zeitstrahl“ und „Cover-Motive je Jahrzehnt“):
+  50er Starburst, 60er Op-Art-Ringe, 70er Sonnenuntergang mit Streifen, 80er Neon-Sonne über Raster, 90er Memphis,
+  00er Y2K-Blasen, 10er flache Geometrie, 20er Aurora-Verlauf. Darauf die Jahreszahl im schwarzen Block, unten
+  Titel und Interpret auf einem cremefarbenen Papierstreifen (`.card-info` / `.big-info`), oben schaut eine
+  Schallplatte heraus (`::before`, `--peek`). Alle Formen sind in `--u` gemessen und wachsen mit der Karte:
+  Zeitstrahl `1rem`, Auflösung (`.big-card`, Querformat) `1.65rem`, Siegerehrung `0.76rem`, Handy `0.43rem` – am
+  Handy ist die Karte eine Trackliste-Zeile mit Mini-Cover. Die Jahrzehnt-Farben (`--hue` → `--sleeve-hi/-lo`) bleiben
+  für Platten-Etikett, Jahres-Kästchen der anderen Spieler und Playlist. „Hätte hierhin gehört“ = gestricheltes
+  leeres Cover (`.is-ghost`). Neues Jahrzehnt: `.d-<jahr>` mit `--hue` und ein Motiv-Block ergänzen.
+- **Hit story – Joker-Münze:** 3D-Goldmünze mit Note und Rillen (lokales ComfyUI, Krea 2 Turbo, gleicher Stilprompt
+  wie die Spiel-Icons, Seed 7), freigestellt mit `scripts/freistellen.ps1`. Original `assets/games/hit-story/joker.png`
+  (512 px), im Spiel `hit-story/img/joker.png` (128 px, im Service Worker `hitstory-v7`). Ersetzt überall in Hit story
+  das Linien-Icon `coins` (`JOKER` in `js/app.js`); mehrere Joker stehen leicht gestapelt (`.jokers`).
+
+Später: evtl. Handy-Version des Hintergrunds; Panels und Farben der Spiele selbst sind noch im cleanen Stil.
+
 ---
 
 ## Grundsätze
@@ -60,7 +141,7 @@ const tc = UI.teamStyle;
 | Bereich      | Funktionen                                                                                         |
 | ------------ | -------------------------------------------------------------------------------------------------- |
 | Text         | `esc` `plural` `teamStyle` `session` `connectError(code)`                                          |
-| Kopf         | `logo(name, icon, small)` `hubBack()` `screenHead(titel, { back, backLabel, right })` `rulesButton()` `topbar(logo, info, muted)` |
+| Kopf         | `logo(name, small)` `hubBack()` `screenHead(titel, { back, backLabel, right })` `rulesButton()` `topbar(logo, info, muted)` |
 | Startseite   | `modeCard({ act, icon, title, text, go })` `resume({ act, title, sub, discard, discardLabel })`    |
 | Verbinden    | `joinScreen({ logo, name, code, error })` `connecting(status)` `statusBanner(status)` `roomBox(room, big)` |
 | Einstellungen| `seg(key, werte, wert, fmt, scope)` `toggle(an, { key, scope, act })` `setting(titel, text, control)` `settingsSummary(teile)` |
@@ -201,8 +282,8 @@ Der Test `tests/hub.test.js` prüft, dass jedes benutzte Icon im Sprite steht **
 2. Auf der Spieleauswahl gebraucht? `node -e "console.log(require('./shared/icons.js').symbol('NAME'))"` und die Zeile
    ins Sprite in `index.html` kopieren.
 
-**Spiel-Icons:** Die Motive der Spiele (Schallplatte, Zielscheibe, Glocke …) sind **vorläufig**. Eigene, aussagekräftige
-Icons kommen später – dafür das jeweilige `<symbol>` im Sprite und den Eintrag in `shared/icons.js` ersetzen.
+**Spiel-Icons:** Die Linien-Motive der Spiele (Schallplatte, Zielscheibe, Glocke …) im Sprite sind nur noch Ersatz
+für Karten ohne eigenes Icon. Auf `design-drei` haben alle Spiele eigene 3D-Icons (siehe „Cozy Arcade“ oben).
 
 ---
 
@@ -258,7 +339,7 @@ So wurde Pi mal Daumen umgestellt – als Vorlage für die anderen Spiele:
    **Gleich dabei die eigenen Bausteine durch `shared/ui.js` ersetzen:** `esc`, `session`, `plural`, `tc`, `seg`,
    `switchHtml` → `UI.toggle`, `timerHtml` → `UI.timer`, `roomBoxHtml`, `joinHtml`, `connectingHtml`,
    `phoneStatusBanner`, Startseiten-Karten, Menü, Dialog-Rahmen und Bestätigung löschen bzw. umstellen.
-4. **Logo:** `UI.logo('Name', 'icon', small)`.
+4. **Logo:** `UI.logo('Name', small)` – zeigt automatisch das 3D-Icon `icon-192.png` aus dem Spielordner.
 5. **Lobby:** Einstellungen als `.settings-summary`, Bearbeiten im Dialog.
 6. **`sw.js`:** `../shared/ui.css`, `../shared/icons.js`, `../shared/ui.js`, `../vendor/fonts/inter.woff2` aufnehmen, nicht mehr
    gebrauchte Schriften entfernen, `CACHE`-Version erhöhen.

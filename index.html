@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0e0c16" />
+    <meta name="theme-color" content="#140d0a" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Unsere Spieleseite: Partyspiele im Browser – offline auf einem Gerät oder online mit Freunden." />
     <title>MiniGames</title>
@@ -11,7 +11,7 @@
       // Alte Einladungslinks / QR-Codes (aus der Zeit, als Activity auf der Startseite lag) weiterleiten
       if (/[?&](raum|karte)=/.test(location.search)) location.replace('guess-the-word/' + location.search);
     </script>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="icons/icon-180.png" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="shared/ui.css" />
@@ -61,7 +61,7 @@
     <header class="hub-bar">
       <div class="hub-bar-in">
         <a class="brand" href="./">
-          <img src="favicon.svg" alt="" width="32" height="32" />
+          <img src="icons/icon-192.png" alt="" width="40" height="40" />
           <span>MiniGames</span>
         </a>
         <!-- Suche (blendet hub.js ein) -->
@@ -74,7 +74,7 @@
 
     <main class="hub">
       <div class="intro">
-        <h1>Was spielen wir heute?</h1>
+        <h1>Was spielen wir <span class="hl">heute?</span></h1>
         <p>Partyspiele für Laptop, Fernseher und Handys – ohne Anmeldung.</p>
       </div>
 
@@ -95,7 +95,11 @@
       <!--
         Neues Spiel hinzufügen: Spiel in einen eigenen Ordner legen (z. B. /quiz/index.html)
         und in der passenden Kategorie eine weitere <a class="game"> … </a>-Karte einfügen.
-          style="--c: #…"       Akzentfarbe des Spiels (färbt das Icon)
+          style="--c: #…; --img: url(assets/games/ORDNER/card-960.jpg); --icon: url(assets/games/ORDNER/icon-128.png)"
+                                Akzentfarbe, Kartenbild und Spiel-Icon: Originale als assets/games/ORDNER/card.jpg
+                                (16:9, Motiv rechts) und icon.png (512 px, freigestellt) ablegen, dann
+                                scripts/spiel-bilder.ps1 ausführen (erzeugt auch Tab-Icon ORDNER/favicon.png).
+                                Ohne --img / --icon zeigt die Karte stattdessen das Linien-Icon.
           data-min / data-max   Personenzahl (Teamspiele: data-max="20")
           data-features         „one“ = geht mit einem Gerät, „music“ = Musikspiel, „drink“ = Trinkregeln
         Icons: <svg class="ico" aria-hidden="true"><use href="#i-NAME"/></svg> – NAME aus shared/icons.js,
@@ -111,7 +115,7 @@
           <span class="cat-count" aria-hidden="true">3</span>
         </div>
         <div class="games">
-          <a class="game" href="hit-story/" style="--c: #f2788c"
+          <a class="game" href="hit-story/" style="--c: #f2788c; --img: url(assets/games/hit-story/card-960.jpg); --icon: url(assets/games/hit-story/icon-128.png)"
             data-features="one music drink" data-min="2" data-max="20"
             aria-labelledby="t-hit-story" aria-describedby="d-hit-story g-hit-story">
             <div class="game-head">
@@ -127,7 +131,7 @@
             </ul>
           </a>
 
-          <a class="game" href="guess-the-song/" style="--c: #8e93f0"
+          <a class="game" href="guess-the-song/" style="--c: #8e93f0; --img: url(assets/games/guess-the-song/card-960.jpg); --icon: url(assets/games/guess-the-song/icon-128.png)"
             data-features="one music drink" data-min="2" data-max="20"
             aria-labelledby="t-guess-the-song" aria-describedby="d-guess-the-song g-guess-the-song">
             <div class="game-head">
@@ -143,7 +147,7 @@
             </ul>
           </a>
 
-          <a class="game" href="finish-the-lyrics/" style="--c: #ee9cc4"
+          <a class="game" href="finish-the-lyrics/" style="--c: #ee9cc4; --img: url(assets/games/finish-the-lyrics/card-960.jpg); --icon: url(assets/games/finish-the-lyrics/icon-128.png)"
             data-features="one music drink" data-min="2" data-max="20"
             aria-labelledby="t-finish-the-lyrics" aria-describedby="d-finish-the-lyrics g-finish-the-lyrics">
             <div class="game-head">
@@ -168,7 +172,7 @@
           <span class="cat-count" aria-hidden="true">3</span>
         </div>
         <div class="games">
-          <a class="game" href="pi-mal-daumen/" style="--c: #f5b14c"
+          <a class="game" href="pi-mal-daumen/" style="--c: #f5b14c; --img: url(assets/games/pi-mal-daumen/card-960.jpg); --icon: url(assets/games/pi-mal-daumen/icon-128.png)"
             data-features="one" data-min="2" data-max="20"
             aria-labelledby="t-pi-mal-daumen" aria-describedby="d-pi-mal-daumen g-pi-mal-daumen">
             <div class="game-head">
@@ -182,7 +186,7 @@
             </ul>
           </a>
 
-          <a class="game" href="who-knows-more/" style="--c: #6ea6f0"
+          <a class="game" href="who-knows-more/" style="--c: #6ea6f0; --img: url(assets/games/who-knows-more/card-960.jpg); --icon: url(assets/games/who-knows-more/icon-128.png)"
             data-features="one" data-min="2" data-max="20"
             aria-labelledby="t-who-knows-more" aria-describedby="d-who-knows-more g-who-knows-more">
             <div class="game-head">
@@ -197,7 +201,7 @@
             </ul>
           </a>
 
-          <a class="game" href="echt-jetzt/" style="--c: #4fc6d9"
+          <a class="game" href="echt-jetzt/" style="--c: #4fc6d9; --img: url(assets/games/echt-jetzt/card-960.jpg); --icon: url(assets/games/echt-jetzt/icon-128.png)"
             data-features="drink" data-min="3" data-max="10"
             aria-labelledby="t-echt-jetzt" aria-describedby="d-echt-jetzt g-echt-jetzt">
             <div class="game-head">
@@ -221,7 +225,7 @@
           <span class="cat-count" aria-hidden="true">6</span>
         </div>
         <div class="games">
-          <a class="game" href="guess-the-word/" style="--c: #a895f0"
+          <a class="game" href="guess-the-word/" style="--c: #a895f0; --img: url(assets/games/guess-the-word/card-960.jpg); --icon: url(assets/games/guess-the-word/icon-128.png)"
             data-features="one" data-min="4" data-max="20"
             aria-labelledby="t-guess-the-word" aria-describedby="d-guess-the-word g-guess-the-word">
             <div class="game-head">
@@ -236,7 +240,7 @@
             </ul>
           </a>
 
-          <a class="game" href="zwei-dumme/" style="--c: #f2995c"
+          <a class="game" href="zwei-dumme/" style="--c: #f2995c; --img: url(assets/games/zwei-dumme/card-960.jpg); --icon: url(assets/games/zwei-dumme/icon-128.png)"
             data-features="one" data-min="2" data-max="20"
             aria-labelledby="t-zwei-dumme" aria-describedby="d-zwei-dumme g-zwei-dumme">
             <div class="game-head">
@@ -250,7 +254,7 @@
             </ul>
           </a>
 
-          <a class="game" href="nur-einer/" style="--c: #e6cf5c"
+          <a class="game" href="nur-einer/" style="--c: #e6cf5c; --img: url(assets/games/nur-einer/card-960.jpg); --icon: url(assets/games/nur-einer/icon-128.png)"
             data-features="one" data-min="3" data-max="12"
             aria-labelledby="t-nur-einer" aria-describedby="d-nur-einer g-nur-einer">
             <div class="game-head">
@@ -265,7 +269,7 @@
             </ul>
           </a>
 
-          <a class="game" href="wavelength/" style="--c: #4fc6b0"
+          <a class="game" href="wavelength/" style="--c: #4fc6b0; --img: url(assets/games/wavelength/card-960.jpg); --icon: url(assets/games/wavelength/icon-128.png)"
             data-features="one" data-min="2" data-max="12"
             aria-labelledby="t-wavelength" aria-describedby="d-wavelength g-wavelength">
             <div class="game-head">
@@ -280,7 +284,7 @@
             </ul>
           </a>
 
-          <a class="game" href="wortbombe/" style="--c: #f2885c"
+          <a class="game" href="wortbombe/" style="--c: #f2885c; --img: url(assets/games/wortbombe/card-960.jpg); --icon: url(assets/games/wortbombe/icon-128.png)"
             data-features="one drink" data-min="2" data-max="12"
             aria-labelledby="t-wortbombe" aria-describedby="d-wortbombe g-wortbombe">
             <div class="game-head">
@@ -296,7 +300,7 @@
             </ul>
           </a>
 
-          <a class="game" href="schlecht-erklaert/" style="--c: #e6c25c"
+          <a class="game" href="schlecht-erklaert/" style="--c: #e6c25c; --img: url(assets/games/schlecht-erklaert/card-960.jpg); --icon: url(assets/games/schlecht-erklaert/icon-128.png)"
             data-features="one" data-min="2" data-max="20"
             aria-labelledby="t-schlecht-erklaert" aria-describedby="d-schlecht-erklaert g-schlecht-erklaert">
             <div class="game-head">
@@ -318,7 +322,7 @@
           <span class="cat-count" aria-hidden="true">4</span>
         </div>
         <div class="games">
-          <a class="game" href="skribbl/" style="--c: #bc93f0"
+          <a class="game" href="skribbl/" style="--c: #bc93f0; --img: url(assets/games/skribbl/card-960.jpg); --icon: url(assets/games/skribbl/icon-128.png)"
             data-features="" data-min="3" data-max="12"
             aria-labelledby="t-skribbl" aria-describedby="d-skribbl g-skribbl">
             <div class="game-head">
@@ -333,7 +337,7 @@
             </ul>
           </a>
 
-          <a class="game" href="fluesterpost/" style="--c: #5cb4e6"
+          <a class="game" href="fluesterpost/" style="--c: #5cb4e6; --img: url(assets/games/fluesterpost/card-960.jpg); --icon: url(assets/games/fluesterpost/icon-128.png)"
             data-features="" data-min="3" data-max="12"
             aria-labelledby="t-fluesterpost" aria-describedby="d-fluesterpost g-fluesterpost">
             <div class="game-head">
@@ -348,7 +352,7 @@
             </ul>
           </a>
 
-          <a class="game" href="pointe/" style="--c: #ee85b4"
+          <a class="game" href="pointe/" style="--c: #ee85b4; --img: url(assets/games/pointe/card-960.jpg); --icon: url(assets/games/pointe/icon-128.png)"
             data-features="drink" data-min="3" data-max="20"
             aria-labelledby="t-pointe" aria-describedby="d-pointe g-pointe">
             <div class="game-head">
@@ -364,7 +368,7 @@
             </ul>
           </a>
 
-          <a class="game" href="stadt-land-fluss/" style="--c: #ecb85c"
+          <a class="game" href="stadt-land-fluss/" style="--c: #ecb85c; --img: url(assets/games/stadt-land-fluss/card-960.jpg); --icon: url(assets/games/stadt-land-fluss/icon-128.png)"
             data-features="one drink" data-min="2" data-max="12"
             aria-labelledby="t-stadt-land-fluss" aria-describedby="d-stadt-land-fluss g-stadt-land-fluss">
             <div class="game-head">
@@ -388,7 +392,7 @@
           <span class="cat-count" aria-hidden="true">3</span>
         </div>
         <div class="games">
-          <a class="game" href="geheimsache/" style="--c: #ef7b7b"
+          <a class="game" href="geheimsache/" style="--c: #ef7b7b; --img: url(assets/games/geheimsache/card-960.jpg); --icon: url(assets/games/geheimsache/icon-128.png)"
             data-features="drink" data-min="4" data-max="20"
             aria-labelledby="t-geheimsache" aria-describedby="d-geheimsache g-geheimsache">
             <div class="game-head">
@@ -404,7 +408,7 @@
             </ul>
           </a>
 
-          <a class="game" href="imposter/" style="--c: #f2788c"
+          <a class="game" href="imposter/" style="--c: #f2788c; --img: url(assets/games/imposter/card-960.jpg); --icon: url(assets/games/imposter/icon-128.png)"
             data-features="one drink" data-min="3" data-max="15"
             aria-labelledby="t-imposter" aria-describedby="d-imposter g-imposter">
             <div class="game-head">
@@ -419,7 +423,7 @@
             </ul>
           </a>
 
-          <a class="game" href="farbgefuehl/" style="--c: #f2885c"
+          <a class="game" href="farbgefuehl/" style="--c: #f2885c; --img: url(assets/games/farbgefuehl/card-960.jpg); --icon: url(assets/games/farbgefuehl/icon-128.png)"
             data-features="one" data-min="3" data-max="20"
             aria-labelledby="t-farbgefuehl" aria-describedby="d-farbgefuehl g-farbgefuehl">
             <div class="game-head">
@@ -441,7 +445,7 @@
           <span class="cat-count" aria-hidden="true">2</span>
         </div>
         <div class="games">
-          <a class="game" href="prost/" style="--c: #ecb07a"
+          <a class="game" href="prost/" style="--c: #ecb07a; --img: url(assets/games/prost/card-960.jpg); --icon: url(assets/games/prost/icon-128.png)"
             data-features="one drink" data-min="2" data-max="20"
             aria-labelledby="t-prost" aria-describedby="d-prost g-prost">
             <div class="game-head">
@@ -455,7 +459,7 @@
             </ul>
           </a>
 
-          <a class="game" href="pferderennen/" style="--c: #5cc08d"
+          <a class="game" href="pferderennen/" style="--c: #5cc08d; --img: url(assets/games/pferderennen/card-960.jpg); --icon: url(assets/games/pferderennen/icon-128.png)"
             data-features="one drink" data-min="2" data-max="20"
             aria-labelledby="t-pferderennen" aria-describedby="d-pferderennen g-pferderennen">
             <div class="game-head">

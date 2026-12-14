@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser, damit Guess the song ohne Internet startet (Summen geht auch offline)
  * (die Ausschnitte selbst brauchen Internet). Handys verbinden sich über shared/net.js. Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'guessthesong-v2';
+const CACHE = 'guessthesong-v4';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/guess-the-song/card.jpg',
   'css/style.css',
   'js/engine.js',
   'js/controllers.js',

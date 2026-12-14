@@ -11,18 +11,14 @@
   --spark: #ffc44d;
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/wortbombe/card.jpg');
+}
+
 body.is-burning {
   overscroll-behavior: none;
   touch-action: manipulation;
-}
-.home-bomb {
-  width: min(52vw, 220px);
-  margin: 0 auto -10px;
-  animation: wobble 3.2s ease-in-out infinite;
-}
-.home-bomb .bomb {
-  width: 100%;
-  height: auto;
 }
 .tagline b {
   color: var(--fire-2);
@@ -404,15 +400,6 @@ body.is-burning {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px;
-}
-@keyframes wobble {
-  0%,
-  100% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(4deg);
-  }
 }
 @keyframes glow {
   0%,

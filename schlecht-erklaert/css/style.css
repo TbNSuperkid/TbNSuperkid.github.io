@@ -13,6 +13,11 @@
   --violet: #b8325a;
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/schlecht-erklaert/card.jpg');
+}
+
 /* ---------- Teamfarben ---------- */
 
 .team-rot {

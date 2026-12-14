@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser, damit „Ohne Handy“ (und der Editor) auch ohne Internet läuft.
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'wkm-v4';
+const CACHE = 'wkm-v6';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/who-knows-more/card.jpg',
   'css/style.css',
   'js/questions/katalog.js',
   'js/questions/wissen.js',

@@ -1,0 +1,443 @@
+[
+  {
+    "slug": "hit-story",
+    "name": "Hit story",
+    "accent": "#f2788c",
+    "icon": {
+      "file": "hit-story/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single black vinyl record with a glowing coral-pink center label, slightly tilted, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a coral-pink glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "hit-story/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a vintage record player spinning a vinyl record on a wooden sideboard, a crate of vinyl records beside it, a string of small blank polaroid photos and warm fairy lights hanging above, a framed pixel-art poster of a single music note on a dark brick wall, trailing green plants on a shelf, a window at the far right showing a deep blue night sky with stars. Lighting: warm glowing orange lamp light and a soft coral-pink accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "guess-the-song",
+    "name": "Guess the song",
+    "accent": "#8e93f0",
+    "icon": {
+      "file": "guess-the-song/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single pair of large over-ear headphones, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a periwinkle-indigo glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "guess-the-song/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a pair of large over-ear headphones resting on a wooden sideboard next to a small vintage speaker, glowing indigo sound-wave lines floating in the air, a framed pixel-art poster of headphones on a dark brick wall, trailing green plants on a shelf, a window at the far right showing a deep blue night sky with soft clouds and stars. Lighting: warm glowing orange lamp light and a soft periwinkle-indigo accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "finish-the-lyrics",
+    "name": "Finish the lyrics",
+    "accent": "#ee9cc4",
+    "icon": {
+      "file": "finish-the-lyrics/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single vintage studio microphone, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a soft pink glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "finish-the-lyrics/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a vintage studio microphone on a stand on a small cozy corner stage with a round rug, a small speaker beside it, pink fairy lights along the wall, a framed pixel-art poster of a microphone on a dark brick wall, trailing green plants on a shelf. Lighting: warm glowing orange lamp light and a soft soft pink accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "pi-mal-daumen",
+    "name": "Pi mal Daumen",
+    "accent": "#f5b14c",
+    "icon": {
+      "file": "pi-mal-daumen/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single brass retractable measuring tape with the tape slightly pulled out, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a golden amber glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "pi-mal-daumen/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a wooden desk with a small brass model of the Eiffel Tower, a retractable measuring tape pulled out a little, a vintage brass scale and a compass, a desk lamp, a framed pixel-art poster of a ruler on a dark brick wall, trailing green plants on a shelf. Lighting: warm glowing orange lamp light and a soft golden amber accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "who-knows-more",
+    "name": "Who knows more?",
+    "accent": "#6ea6f0",
+    "icon": {
+      "file": "who-knows-more/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single big round red game-show buzzer button on a small dark base, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a sky-blue glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "who-knows-more/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a wall of glowing blank blue tiles arranged in a neat grid on a dark brick wall like a quiz board, a big round red buzzer button on a wooden table in front, a small vintage CRT television glowing blue on a shelf, trailing green plants. Lighting: warm glowing orange lamp light and a soft sky-blue accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "echt-jetzt",
+    "name": "Echt jetzt?",
+    "accent": "#4fc6d9",
+    "icon": {
+      "file": "echt-jetzt/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single brass magnifying glass, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a cyan-teal glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "echt-jetzt/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a cabinet of curiosities on wooden shelves: a glass jar with a tiny octopus, an old globe, a strange fossil, a brass magnifying glass lying in front, a framed pixel-art poster of an eye on a dark brick wall, trailing green plants. Lighting: warm glowing orange lamp light and a soft cyan-teal accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "guess-the-word",
+    "name": "Guess the word!",
+    "accent": "#a895f0",
+    "icon": {
+      "file": "guess-the-word/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single wooden sand hourglass, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a lavender glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "guess-the-word/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a game table with a wooden sand hourglass, scattered blank playing cards, a sketchpad with a pencil, a small chalkboard with a simple doodle on a dark brick wall, trailing green plants on a shelf. Lighting: warm glowing orange lamp light and a soft lavender accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "zwei-dumme",
+    "name": "2 Dumme, 1 Gedanke",
+    "accent": "#f2995c",
+    "icon": {
+      "file": "zwei-dumme/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single pair of glowing light bulbs leaning against each other with a small shared spark between them, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a warm orange glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "zwei-dumme/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: two glowing vintage light bulbs hanging side by side from the ceiling, their filaments connected by a glowing thread of light, two cozy armchairs facing each other below them on a rug, trailing green plants on a shelf on a dark brick wall. Lighting: warm glowing orange lamp light and a soft warm orange accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "nur-einer",
+    "name": "Nur einer",
+    "accent": "#e6cf5c",
+    "icon": {
+      "file": "nur-einer/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single small wooden card easel holding one blank card, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a golden yellow glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "nur-einer/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a row of small wooden card easels with blank cards on a wooden table, one of the cards glowing golden, a deck of cards and a few markers beside them, a framed pixel-art poster of a star on a dark brick wall, trailing green plants. Lighting: warm glowing orange lamp light and a soft golden yellow accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "wavelength",
+    "name": "Wavelength",
+    "accent": "#4fc6b0",
+    "icon": {
+      "file": "wavelength/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single semicircular retro dial gauge with a red pointer needle, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a teal-mint glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "wavelength/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a big retro radio with a large semicircular glowing dial and a red needle on a wooden sideboard, soft teal sound waves rippling through the air, a framed pixel-art poster of a sine wave on a dark brick wall, trailing green plants on a shelf. Lighting: warm glowing orange lamp light and a soft teal-mint accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "wortbombe",
+    "name": "Wortbombe",
+    "accent": "#f2885c",
+    "icon": {
+      "file": "wortbombe/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single round black cartoon bomb with a sparkling lit fuse, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a orange-red glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "wortbombe/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a round black cartoon bomb with a sparkling lit fuse sitting on a wooden table next to a smartphone, bright sparks flying, a framed pixel-art poster of a small explosion on a dark brick wall, trailing green plants on a shelf. Lighting: warm glowing orange lamp light and a soft orange-red accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "schlecht-erklaert",
+    "name": "Schlecht erklärt",
+    "accent": "#e6c25c",
+    "icon": {
+      "file": "schlecht-erklaert/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single film clapperboard, slightly open, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a golden glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "schlecht-erklaert/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a small home cinema corner: a vintage film projector on a table casting a golden light beam, a striped popcorn box, film reels stacked on a shelf, a clapperboard leaning against the dark brick wall, trailing green plants. Lighting: warm glowing orange lamp light and a soft golden accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "skribbl",
+    "name": "Skribbl",
+    "accent": "#bc93f0",
+    "icon": {
+      "file": "skribbl/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single chunky pencil drawing a short glowing squiggle, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a purple glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "skribbl/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a desk with a drawing tablet and stylus, colorful glowing doodle lines floating up from the screen into the air, a cup full of pencils and markers, sketches pinned to a dark brick wall, trailing green plants on a shelf. Lighting: warm glowing orange lamp light and a soft purple accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "fluesterpost",
+    "name": "Flüsterpost",
+    "accent": "#5cb4e6",
+    "icon": {
+      "file": "fluesterpost/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single tin-can telephone: two tin cans connected by a short string, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a sky-blue glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "fluesterpost/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: two tin cans connected by a long string stretched across a cozy room, small paper sketches clipped along the string, a stack of paper and pencils on a wooden table, trailing green plants on a shelf on a dark brick wall, a window showing a deep blue night sky. Lighting: warm glowing orange lamp light and a soft sky-blue accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "pointe",
+    "name": "Pointe!",
+    "accent": "#ee85b4",
+    "icon": {
+      "file": "pointe/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single red boxing glove, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a hot pink glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "pointe/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a tiny comedy club stage in a corner: a microphone stand under a single pink spotlight, a pair of red boxing gloves hanging from the stand, a bar stool beside it, a dark brick wall, trailing green plants. Lighting: warm glowing orange lamp light and a soft hot pink accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "stadt-land-fluss",
+    "name": "Stadt, Land, Fluss",
+    "accent": "#ecb85c",
+    "icon": {
+      "file": "stadt-land-fluss/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single vintage globe on a brass stand, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a golden glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "stadt-land-fluss/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a vintage globe on a wooden desk, an unfolded map with a winding blue river, a notepad and a pencil, a desk lamp, a framed pixel-art landscape poster with a river and mountains on a dark brick wall, trailing green plants. Lighting: warm glowing orange lamp light and a soft golden accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "geheimsache",
+    "name": "Geheimsache",
+    "accent": "#ef7b7b",
+    "icon": {
+      "file": "geheimsache/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single closed dossier folder with a red wax seal, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a red glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "geheimsache/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a noir detective desk: a closed dossier folder with a red wax seal, a magnifying glass, a fedora hat on a wall hook, a red-shaded desk lamp, rain streaks on a window at the far right, a dark brick wall. Lighting: warm glowing orange lamp light and a soft red accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "imposter",
+    "name": "Imposter",
+    "accent": "#f2788c",
+    "icon": {
+      "file": "imposter/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single theater mask, half white and half red, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a crimson red glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "imposter/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a dark brick wall with several identical white theater masks hanging in a row and one single red mask among them, a single spotlight from above, a small wooden side table with a candle, trailing green plants. Lighting: warm glowing orange lamp light and a soft crimson red accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "farbgefuehl",
+    "name": "Farbgefühl",
+    "accent": "#f2885c",
+    "icon": {
+      "file": "farbgefuehl/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single fanned-out deck of color swatch cards in a rainbow gradient, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a warm orange glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "farbgefuehl/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: fanned-out paint color swatches in a smooth rainbow gradient spread on a wooden table, a small wooden game pawn standing on them, jars of paint and brushes beside them, a framed pixel-art color palette poster on a dark brick wall, trailing green plants. Lighting: warm glowing orange lamp light and a soft warm orange accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "prost",
+    "name": "Prost!",
+    "accent": "#ecb07a",
+    "icon": {
+      "file": "prost/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single pair of beer glasses clinking with a little splash, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a warm amber glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "prost/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a cozy home bar counter with two beer glasses clinking with a little splash, a deck of playing cards fanned out beside them, bottles on a shelf against a dark brick wall, warm glow, trailing green plants. Lighting: warm glowing orange lamp light and a soft warm amber accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  },
+  {
+    "slug": "pferderennen",
+    "name": "Pferderennen",
+    "accent": "#5cc08d",
+    "icon": {
+      "file": "pferderennen/icon.png",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI) + Freistellen mit rembg isnet-general-use",
+      "resolution": "1024x1024 -> zugeschnitten, 512x512 PNG mit Transparenz",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "A single small wooden toy racehorse, stylized 3D game icon in the look of polished modern indie game art: chunky friendly proportions, smooth glossy materials, crisp clean rendering, soft warm orange rim light and a green glow, subtle pixel-art accents. The object is centered and fully visible with generous empty space around it, isolated on a plain flat solid dark charcoal background with no shadow, no floor, no scenery. No text, no letters, no numbers, no logos, no frame, no border."
+    },
+    "card": {
+      "file": "pferderennen/card.jpg",
+      "model": "Krea 2 Turbo fp8 (lokal, ComfyUI)",
+      "resolution": "1 MP 16:9 -> 1920x1080 (Lanczos)",
+      "seed": 4242,
+      "prompt_enhance": false,
+      "prompt": "Stylized cozy digital illustration of a retro gaming lounge corner at night, in the look of polished modern indie game key art: crisp clean rendering, soft volumetric light, saturated colors, subtle pixel-art accents. Scene: a round card table with green felt, four playing cards laid face up in a row, small wooden toy racehorses lined up on a little track, shot glasses, a green-shaded hanging lamp above, a dark brick wall. Lighting: warm glowing orange lamp light and a soft green accent glow against deep violet and midnight-blue shadows, glossy reflections on dark wooden surfaces. Composition: wide shot, all main objects in the right half of the frame and vertically centered; the left half is a calm, dark, nearly empty brick wall in shadow. No text, no letters, no numbers, no logos, no people, no video game characters."
+    }
+  }
+]

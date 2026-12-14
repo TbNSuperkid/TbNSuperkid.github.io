@@ -17,6 +17,11 @@
   --tile-ink: #2a1702;
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/stadt-land-fluss/card.jpg');
+}
+
 /* ---------- Teamfarben ---------- */
 
 .team-rot {

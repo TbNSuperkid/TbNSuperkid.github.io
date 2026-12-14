@@ -17,6 +17,11 @@
   --card-ink: #22142f;
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/pointe/card.jpg');
+}
+
 /* ---------- Teamfarben ---------- */
 
 .team-rot {

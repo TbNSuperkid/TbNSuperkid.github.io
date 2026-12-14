@@ -16,6 +16,11 @@
   --note-out: #fecaca;
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/nur-einer/card.jpg');
+}
+
 /* ---------- Teamfarben ---------- */
 
 .team-rot {

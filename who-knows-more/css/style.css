@@ -10,6 +10,11 @@
   --qm: #e8c87a;
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/who-knows-more/card.jpg');
+}
+
 /* Teamfarben (fest, wie in engine.js) */
 .team-rot {
   --team: #ef4444;

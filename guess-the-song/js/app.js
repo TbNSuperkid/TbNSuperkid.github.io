@@ -479,7 +479,7 @@
   }
 
   function logoHtml(small) {
-    return UI.logo('Guess the song', 'audio', small);
+    return UI.logo('Guess the song', small);
   }
 
   function muteBtn() {
@@ -633,7 +633,6 @@
         ${muteBtn()}
       </div>
       <div class="home-hero">
-        <div class="home-eq">${eqSvg('dance')}</div>
         ${logoHtml()}
         <p class="tagline">Erst <b>1 Sekunde</b>, dann 2, dann 4 …<br>wer erkennt den Song zuerst? Oder: eine Person <b>summt</b>.</p>
         <div class="home-steps" aria-hidden="true">${[1, 2, 4, 8, 16, 30].map((x, i) => `<span style="--i:${i}">${x}s</span>`).join('')}</div>
@@ -786,7 +785,7 @@
         <h1>Mitspielen</h1>
         <span></span>
       </header>
-      <div class="join-hero">${eqSvg('dance')}${logoHtml(true)}</div>
+      <div class="join-hero">${logoHtml(true)}</div>
       ${ui.error ? `<div class="alert">${esc(ui.error)}</div>` : ''}
       <form class="panel join-form" data-form="join">
         <label class="label" for="name-input">Dein Name</label>
@@ -1318,7 +1317,7 @@
     else if (mine && mine.points > 0) me = `<p class="feedback is-right big">${I('check')} +${mine.points + mine.bonus}${mine.bonus ? I('zap') : ''}</p>`;
     else if (mine && mine.played) me = `<p class="feedback is-wrong big">${I('x')} Diesmal nicht.</p>`;
     return `
-      <section class="stage">
+      <section class="song-stage">
         ${songCardHtml(l.song, { year: true, cls: 'is-big' })}
         ${me}
         ${resultsHtml(v)}
@@ -1454,7 +1453,7 @@
         html = homeHtml();
     }
     html += modalHtml();
-    if (ui.toast) html += `<div class="toast" role="status">${esc(ui.toast)}</div>`;
+    if (ui.toast) html += `<div class="toast" role="status">${UI.escIcons(ui.toast)}</div>`;
     window.morphdom(app, `<div id="app">${html}</div>`, {
       onBeforeElUpdated(fromEl, toEl) {
         if (fromEl === document.activeElement && fromEl.tagName === 'INPUT') {

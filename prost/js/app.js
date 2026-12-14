@@ -320,9 +320,9 @@
         html = homeHtml();
     }
     if (ui.countdown != null) html += countdownHtml();
-    if (ui.flash) html += `<div class="flash flash-${ui.flash.kind}" id="flash-${ui.flash.id}" role="status">${esc(ui.flash.text)}</div>`;
+    if (ui.flash) html += `<div class="flash flash-${ui.flash.kind}" id="flash-${ui.flash.id}" role="status">${UI.escIcons(ui.flash.text)}</div>`;
     html += modalHtml();
-    if (ui.toast) html += `<div class="toast" role="status">${esc(ui.toast)}</div>`;
+    if (ui.toast) html += `<div class="toast" role="status">${UI.escIcons(ui.toast)}</div>`;
     window.morphdom(app, `<div id="app">${html}</div>`, {
       onBeforeElUpdated(fromEl) {
         if (fromEl === document.activeElement && (fromEl.tagName === 'INPUT' || fromEl.tagName === 'TEXTAREA' || fromEl.tagName === 'SELECT')) return false;
@@ -339,7 +339,7 @@
   /* ---------- Bausteine ---------- */
 
   function logoHtml(small) {
-    return UI.logo('Prost!', 'glass', small);
+    return UI.logo('Prost!', small);
   }
 
   function switchHtml(key, on, scope, label) {

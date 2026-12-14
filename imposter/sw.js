@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser, damit „Ein Gerät“ ohne Internet läuft.
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'imposter-v2';
+const CACHE = 'imposter-v4';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/imposter/card.jpg',
   'css/style.css',
   'js/words/woerter.js',
   'js/words/fragen.js',

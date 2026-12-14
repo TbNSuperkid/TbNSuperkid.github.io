@@ -89,7 +89,8 @@ test('Menü, Dialog, Bestätigung', () => {
 });
 
 test('Startseite, Lobby, Spielende: Bausteine maskieren Namen', () => {
-  assert.ok(UI.logo('A & B', 'bell', true).includes('class="logo logo-small" aria-label="A &amp; B"'));
+  assert.ok(UI.logo('A & B', true).includes('class="logo logo-small" aria-label="A &amp; B"'));
+  assert.ok(UI.logo('Quiz').includes('<img class="logo-mark" src="icon-192.png" alt=""'), 'Logo zeigt das Spiel-Icon');
   assert.ok(UI.screenHead('Neues Spiel', { right: UI.rulesButton() }).includes('data-act="rules"'));
   assert.ok(UI.screenHead('Wände', { back: 'ed-back', backLabel: 'Zurück zu <x>' }).includes('data-act="ed-back"'));
   const card = UI.modeCard({ act: 'new-game', icon: 'laptop', title: 'Spiel anlegen', text: 'Am <b>Laptop</b>', go: "Los geht's" });

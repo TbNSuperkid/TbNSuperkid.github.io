@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser (schneller Start, kurze Funklöcher).
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'skribbl-v3';
+const CACHE = 'skribbl-v5';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/skribbl/card.jpg',
   'css/style.css',
   'js/woerter/tiere.js',
   'js/woerter/essen.js',

@@ -20,9 +20,8 @@ function usedIcons(src) {
   parts.push(...[...src.matchAll(/[A-Z_]+_ICON = \{[^}]*\}/g)].map((m) => m[0].replace(/'[^']*':/g, '')));
   parts.push(...[...src.matchAll(/REPORT_REASONS = \{[^}]*\}/g)].map((m) => m[0].replace(/'[^']*':/g, '')));
   for (const m of src.matchAll(/\bicon: '([a-z-]+)'/g)) used.push(m[1]);
-  // Bausteine aus shared/ui.js: UI.menuItem('act', 'icon', …), UI.logo('Name', 'icon', …)
+  // Bausteine aus shared/ui.js: UI.menuItem('act', 'icon', …)
   for (const m of src.matchAll(/UI\.menuItem\('[\w-]+', '([a-z-]+)'/g)) used.push(m[1]);
-  for (const m of src.matchAll(/UI\.logo\((?:'[^']*'|"[^"]*"), '([a-z-]+)'/g)) used.push(m[1]);
   for (const part of parts) for (const m of part.matchAll(/'([a-z-]+)'/g)) used.push(m[1]);
   return used;
 }
@@ -92,12 +91,27 @@ function checkDesign(assert, game, opts) {
   }
   for (const f of ['fredoka.woff2', 'nunito.woff2']) assert.ok(!sw.includes(f), 'sw.js lädt noch ' + f);
 
+  // Spiel-Icon (aus assets/games/<spiel>/icon.png, erzeugt von scripts/spiel-bilder.ps1): im Tab, im Manifest, offline
+  assert.ok(html.includes('<link rel="icon" href="favicon.png" type="image/png" sizes="64x64" />'), 'Tab-Icon favicon.png');
+  assert.deepStrictEqual(manifest.icons.map((i) => i.src), ['favicon.png', 'icon-192.png'], 'manifest: Icons');
+  for (const f of ['favicon.png', 'icon-192.png']) {
+    assert.ok(sw.includes(`'${f}'`), 'sw.js: ' + f);
+    assert.ok(fs.existsSync(path.join(dir, f)), 'fehlt: ' + f);
+  }
+  assert.ok(!fs.existsSync(path.join(dir, 'favicon.svg')) && !sw.includes('favicon.svg'), 'altes favicon.svg noch da');
+
+  // Hintergrundbild (assets/games/<spiel>/card.jpg): in style.css gesetzt, offline gespeichert
+  const bg = `assets/games/${game}/card.jpg`;
+  assert.ok(fs.existsSync(path.join(ROOT, bg)), 'fehlt: ' + bg);
+  assert.ok(new RegExp(`body::before \\{\\r?\\n  background-image: url\\('\\.\\./\\.\\./${bg}'\\);`).test(read('css/style.css')), 'style.css: Hintergrundbild');
+  assert.ok(sw.includes(`'../${bg}'`), 'sw.js: ' + bg);
+
   // Eigenes CSS: nur Spielspezifisches, Akzent wie in der Spieleauswahl
   const css = read('css/style.css');
   assert.ok(!/@font-face|Fredoka|Nunito/.test(css), 'style.css: alte Schriften entfernen');
   const accent = (css.match(/--accent:\s*(#[0-9a-f]{6})/i) || [])[1];
   const hub = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const card = (hub.match(new RegExp(`href="${game}/" style="--c: (#[0-9a-f]{6})"`, 'i')) || [])[1];
+  const card = (hub.match(new RegExp(`href="${game}/" style="--c: (#[0-9a-f]{6})[;"]`, 'i')) || [])[1];
   assert.ok(accent && card, 'Akzentfarbe nicht gefunden');
   assert.strictEqual(accent.toLowerCase(), card.toLowerCase(), 'Akzentfarbe weicht von der Spieleauswahl ab');
 }

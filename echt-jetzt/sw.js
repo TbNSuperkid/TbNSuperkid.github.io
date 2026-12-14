@@ -2,13 +2,15 @@
  * Service Worker: speichert das Spiel im Browser (schneller Start, übersteht kurze Funklöcher).
  * Strategie: erst Netzwerk, sonst Cache.
  */
-const CACHE = 'echtjetzt-v3';
+const CACHE = 'echtjetzt-v5';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'favicon.svg',
+  'favicon.png',
+  'icon-192.png',
   '../shared/ui.css',
+  '../assets/games/echt-jetzt/card.jpg',
   'css/style.css',
   'js/fragen/gesetze.js',
   'js/fragen/tiere.js',

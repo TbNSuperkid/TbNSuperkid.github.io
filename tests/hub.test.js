@@ -100,7 +100,15 @@ test('Kategorien: jede Karte steht in genau einer Kategorie mit Akzentfarbe und 
     assert.ok(body.includes(`<span class="cat-count" aria-hidden="true">${n}</span>`), `${id}: Anzahl ${n}`);
   }
   for (const [, tag, body] of html.matchAll(/<a class="game"([^>]*)>([\s\S]*?)<\/a>/g)) {
-    assert.match(tag, /style="--c: #[0-9a-f]{6}"/, attr(tag, 'href'));
+    const href = attr(tag, 'href');
+    assert.match(tag, /style="--c: #[0-9a-f]{6}; --img: url\([^)]+\); --icon: url\([^)]+\)"/, href);
+    // Kartenbild und Icon: verkleinerte Fassungen aus scripts/spiel-bilder.ps1, im Ordner des Spiels
+    const slug = href.replace(/\/$/, '');
+    for (const [key, file] of [['img', 'card-960.jpg'], ['icon', 'icon-128.png']]) {
+      const url = tag.match(new RegExp(`--${key}: url\\(([^)]+)\\)`))[1];
+      assert.strictEqual(url, `assets/games/${slug}/${file}`, href);
+      assert.ok(fs.existsSync(path.join(ROOT, url)), 'Bild fehlt: ' + url);
+    }
     assert.match(body, /<span class="game-icon"><svg class="ico" aria-hidden="true"><use href="#i-[a-z-]+"\/><\/svg><\/span>/, attr(tag, 'href'));
   }
 });
@@ -118,10 +126,15 @@ test('Trinkspiele stehen am Ende', () => {
 });
 
 test('sw.js cacht Skript und Icons, alle Dateien existieren', () => {
-  for (const f of ['hub.js', 'hub.css', 'icons/icon-180.png', 'icons/icon-512.png']) {
+  // Logo (Joystick, aus assets/brand/joystick.png erzeugt von scripts/spiel-bilder.ps1)
+  const logo = ['icons/favicon.png', 'icons/icon-192.png', 'icons/icon-180.png', 'icons/icon-512.png'];
+  for (const f of ['hub.js', 'hub.css', ...logo]) {
     assert.ok(sw.includes(`'${f}'`), 'sw.js: ' + f);
     assert.ok(fs.existsSync(path.join(ROOT, f)), 'fehlt: ' + f);
   }
+  assert.ok(html.includes('<link rel="icon" href="icons/favicon.png"'), 'Tab-Icon');
+  assert.ok(html.includes('<img src="icons/icon-192.png"'), 'Logo in der Kopfleiste');
+  assert.ok(!fs.existsSync(path.join(ROOT, 'favicon.svg')) && !sw.includes('favicon.svg'), 'altes favicon.svg noch da');
   const manifest = JSON.parse(read('manifest.webmanifest'));
   for (const icon of manifest.icons) assert.ok(fs.existsSync(path.join(ROOT, icon.src)), icon.src);
   assert.ok(manifest.icons.some((i) => i.purpose === 'maskable'));

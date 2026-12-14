@@ -11,6 +11,11 @@
   --turf-2: #1d7445;
 }
 
+/* Hintergrundbild (Abdunkelung und Position: ../../shared/ui.css) */
+body::before {
+  background-image: url('../../assets/games/pferderennen/card.jpg');
+}
+
 .logo-small .logo-text {
   flex-wrap: nowrap;
   white-space: nowrap;
@@ -931,7 +936,9 @@
   position: sticky;
   bottom: 0;
   padding: 14px 0 calc(12px + env(safe-area-inset-bottom));
-  background: var(--bg);
+  background: var(--bar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   z-index: 5;
 }
 .pay-list {
